@@ -79,7 +79,7 @@ export const toneText: Record<Tone, string> = {
 };
 
 export function StatusTag({ label, tone }: { label: string; tone: Tone }) {
-  return <span className={cn("font-mono text-[11px] leading-[14px] tracking-[0.02em]", toneText[tone])}>{label}</span>;
+  return <span className={cn("shrink-0 whitespace-nowrap font-mono text-[11px] leading-[14px] tracking-[0.02em]", toneText[tone])}>{label}</span>;
 }
 
 /** External link helper that always sets target/rel. */

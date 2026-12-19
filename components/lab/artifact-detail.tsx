@@ -3,6 +3,7 @@ import { cn } from "@/lib/cn";
 import { sectionPath, type Artifact } from "@/data/lab";
 import { ExtLink, PageHeading, RowList, toneText } from "@/components/ui";
 import { Blocks } from "@/components/lab/blocks";
+import { Toc } from "@/components/lab/toc";
 
 const sectionName = { environment: "Environments", run: "Post-training", evaluation: "Evaluations" } as const;
 
@@ -60,19 +61,7 @@ export function ArtifactDetail({ artifact, crumb }: { artifact: Artifact; crumb:
         </dl>
 
         <div className="flex gap-16 py-12 md:py-16 lg:gap-[120px]">
-          <nav aria-label="On this page" className="hidden w-[220px] shrink-0 lg:block">
-            <div className="sticky top-8 flex flex-col">
-              <p className="eyebrow border-b border-ink pb-3">On this page</p>
-              {d.sections.map((s) => (
-                <a key={s.id} href={`#${s.id}`} className="border-b border-rule py-3 text-[16px] leading-5 text-ink link-quiet">
-                  {s.title}
-                </a>
-              ))}
-              <a href="#related" className="border-b border-rule py-3 text-[16px] leading-5 text-ink link-quiet">
-                Related artifacts
-              </a>
-            </div>
-          </nav>
+          <Toc items={[...d.sections.map((s) => ({ id: s.id, title: s.title })), { id: "related", title: "Related artifacts" }]} />
 
           <div className="flex min-w-0 max-w-[720px] flex-1 flex-col gap-12">
             {d.sections.map((s) => (

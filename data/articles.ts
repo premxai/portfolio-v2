@@ -20,7 +20,7 @@ export type Article = {
   cover: string;
   /** Card eyebrow, e.g. "ML fundamentals · Apr 2025". */
   eyebrow: string;
-  /** Right-hand card tag, e.g. "12 min" or "From README". */
+  /** Right-hand card tag, e.g. "12 min" or "On GitHub". */
   tag: { label: string; tone: "forest" | "muted" };
   cta: string;
 };
@@ -51,7 +51,7 @@ export const articles: Article[] = [
     href: "https://github.com/premxai/59.4#readme",
     cover: "/images/writing/59-4-report.webp",
     eyebrow: "Environments · Lab report",
-    tag: { label: "○ From README", tone: "muted" },
+    tag: { label: "○ On GitHub", tone: "muted" },
     cta: "Read report ↗",
   },
   {
@@ -65,7 +65,7 @@ export const articles: Article[] = [
     href: "https://github.com/premxai/AutoFab#readme",
     cover: "/images/writing/autofab-report.webp",
     eyebrow: "Evaluations · Lab report",
-    tag: { label: "○ From README", tone: "muted" },
+    tag: { label: "○ On GitHub", tone: "muted" },
     cta: "Read report ↗",
   },
 ];

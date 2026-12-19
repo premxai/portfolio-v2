@@ -113,7 +113,7 @@ export const environments: Artifact[] = [
     cover: "/images/lab/env-59-4.webp",
     coverAlt: "Stippled isometric print of a power-grid map tile with transmission towers",
     date: "2026-10-11",
-    dateLabel: "Oct 11, 2026",
+    dateLabel: "Oct 2026",
     readLabel: "Read spec",
     links: [
       { label: "Evidence site ↗", href: SITE_594 },
@@ -239,7 +239,7 @@ export const environments: Artifact[] = [
     cover: "/images/lab/env-autofab.webp",
     coverAlt: "Stippled isometric print of a small chip-fabrication floor",
     date: "2026-10-17",
-    dateLabel: "Oct 17, 2026",
+    dateLabel: "Oct 2026",
     readLabel: "Read spec",
     links: [
       { label: "Results ↗", href: REPO_AUTOFAB },
@@ -379,7 +379,7 @@ export const runs: Artifact[] = [
     cover: "/images/lab/run-harness-learning.webp",
     coverAlt: "Stippled print of a sealed glass cube holding a frozen network, fed by an open notebook",
     date: "2026-10-11",
-    dateLabel: "Oct 11, 2026",
+    dateLabel: "Oct 2026",
     readLabel: "Read run card",
     links: [
       { label: "Environment →", href: "/lab/environments/59-4" },
@@ -618,7 +618,7 @@ export const evaluations: Artifact[] = [
     kind: "evaluation",
     slug: "autofab",
     title: "AutoFab 40-chip exam",
-    meta: "Code verifier · Oct 17, 2026",
+    meta: "Code verifier · Oct 2026",
     status: { label: "● Frozen", tone: "forest" },
     summary:
       "A frozen held-out exam for self-improving chip-design agents. A code verifier checks every input, so nothing gets graded by another model.",
@@ -630,7 +630,7 @@ export const evaluations: Artifact[] = [
     cover: "/images/lab/eval-autofab.webp",
     coverAlt: "Stippled print of a tray of 40 chips under a magnifying inspector",
     date: "2026-10-17",
-    dateLabel: "Oct 17, 2026",
+    dateLabel: "Oct 2026",
     readLabel: "Read suite",
     links: [
       { label: "Leaderboard ↗", href: REPO_AUTOFAB },
@@ -746,7 +746,7 @@ export const evaluations: Artifact[] = [
     kind: "evaluation",
     slug: "unseen-storms",
     title: "Unseen-storm suite (59.4)",
-    meta: "Physics sim · Oct 11, 2026",
+    meta: "Physics sim · Oct 2026",
     status: { label: "● Frozen", tone: "forest" },
     summary:
       "8 held-out winter storms × 3 randomized seeds, scored only and never used for learning. Pass = the grid holds 59.4 Hz on 2 of 3 seeds.",
@@ -758,7 +758,7 @@ export const evaluations: Artifact[] = [
     cover: "/images/lab/eval-unseen-storms.webp",
     coverAlt: "Stippled print of a winter storm over a power-grid map with eight sealed envelopes",
     date: "2026-10-11",
-    dateLabel: "Oct 11, 2026",
+    dateLabel: "Oct 2026",
     readLabel: "Read suite",
     links: [
       { label: "Environment →", href: "/lab/environments/59-4" },
@@ -768,7 +768,7 @@ export const evaluations: Artifact[] = [
       kindLabel: "Evaluation",
       title: "Unseen-storm suite (59.4)",
       summary: "8 held-out winter storms × 3 randomized seeds, scored only and never used for learning.",
-      headline: "0/8 → 6/8 · −93% dark",
+      headline: "8 storms × 3 seeds · physics-graded",
     },
     detail: {
       lede: "Eight winter storms the operator never practiced on, each run with three randomized seeds. The suite was frozen before learning began and is scored only.",
@@ -884,7 +884,7 @@ export const evaluations: Artifact[] = [
       kindLabel: "Evaluation",
       title: "Pokémon policy: grandmaster agreement",
       summary: "Move agreement with grandmaster-level play, plus live games and per-turn latency.",
-      headline: "15.2% → 53.5% · verifying",
+      headline: "183 / 229 live games won · verifying",
       tone: "amber",
     },
   },
@@ -960,5 +960,17 @@ export function artifactHref(a: Artifact): string | undefined {
 
 export const allArtifacts: Artifact[] = [...environments, ...runs, ...evaluations];
 
-/** Lab log rows, newest first. Evaluations that duplicate a run are kept: they are distinct artifacts. */
-export const labLog = [...allArtifacts].sort((a, b) => b.date.localeCompare(a.date));
+/** True when only the year is known (dateLabel "2026"); its ISO date is a placeholder. */
+const yearOnly = (a: Artifact) => /^\d{4}$/.test(a.dateLabel);
+
+/**
+ * Lab log rows, newest first. Year-only entries go after the dated ones of the
+ * same year, so a placeholder date never puts them between two real months.
+ * Evaluations that duplicate a run are kept: they are distinct artifacts.
+ */
+export const labLog = [...allArtifacts].sort((a, b) => {
+  const year = b.date.slice(0, 4).localeCompare(a.date.slice(0, 4));
+  if (year !== 0) return year;
+  if (yearOnly(a) !== yearOnly(b)) return yearOnly(a) ? 1 : -1;
+  return b.date.localeCompare(a.date);
+});

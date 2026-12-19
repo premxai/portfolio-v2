@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { PageHeading } from "@/components/ui";
-import { ArtifactCard, OpenSlotCard } from "@/components/lab/artifact-card";
+import { ArtifactCard, OpenSlotCard, artifactGridClass } from "@/components/lab/artifact-card";
 import { runs } from "@/data/lab";
 
 export const metadata: Metadata = {
@@ -19,9 +19,9 @@ export default function PostTrainingPage() {
         aside={`${runs.length} runs`}
       />
       <div className="container-page">
-        <div className="grid gap-x-10 gap-y-14 py-10 md:grid-cols-2 md:py-12">
+        <div className={artifactGridClass}>
           {runs.map((r, i) => (
-            <ArtifactCard key={r.slug} artifact={r} priority={i < 2} />
+            <ArtifactCard key={r.slug} artifact={r} priority={i < 3} />
           ))}
           <OpenSlotCard />
         </div>

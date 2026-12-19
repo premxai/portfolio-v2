@@ -53,6 +53,38 @@ export function ExperienceTable({ headingLevel = 2 }: { headingLevel?: 2 | 3 }) 
   );
 }
 
+/** Short experience list for About: one line per role, with the full table on /resume. */
+export function ExperienceBrief() {
+  return (
+    <section aria-labelledby="path-title">
+      <div className="flex items-end justify-between gap-4 border-b border-ink pb-3">
+        <h2 id="path-title" className="eyebrow">Experience</h2>
+        <Link href="/resume#experience" className="link-forest text-[14px]">
+          Full résumé →
+        </Link>
+      </div>
+      <ul>
+        {experience.map((e) => (
+          <li key={e.slug} className="border-b border-rule">
+            <Link
+              href={`/experience/${e.slug}`}
+              className="group grid gap-x-6 gap-y-0.5 py-3.5 sm:grid-cols-[170px_1fr_auto] sm:items-baseline"
+            >
+              <span className="font-mono text-[12px] text-muted">
+                {e.start} – {e.end}
+              </span>
+              <span className="text-[17px] leading-6 text-ink group-hover:text-forest">
+                {e.role} <span className="text-muted">· {e.company}</span>
+              </span>
+              <span className="text-[14px] text-muted max-sm:hidden">{e.location}</span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
 /** Education · Publication & certification · Contact, as three columns. */
 export function Credentials() {
   return (

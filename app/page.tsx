@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { HeroStack } from "@/components/hero-stack";
 import { SectionCards } from "@/components/lab/section-cards";
+import { LatestFromLab } from "@/components/lab/latest";
 
 export default function HomePage() {
   return (
@@ -16,7 +17,11 @@ export default function HomePage() {
             RL environments, verifiable evals, and{" "}
             <em className="text-forest">post‑training systems.</em>
           </h1>
-          <div className="mt-8 flex flex-wrap gap-3">
+          <p className="mt-5 max-w-[34rem] t-lede text-muted text-pretty">
+            I’m Prem, an AI/ML engineer. I build locked simulators for agents, train models against
+            code-graded checks, and publish the failures next to the headline number.
+          </p>
+          <div className="mt-7 flex flex-wrap gap-3">
             <Link href="/lab" className="btn-primary">
               Explore the Lab <ArrowUpRight aria-hidden className="size-4" />
             </Link>
@@ -29,9 +34,13 @@ export default function HomePage() {
         <HeroStack />
       </section>
 
-      <section aria-label="Lab sections" className="py-10">
+      <section aria-label="Lab sections" className="pt-10">
         <SectionCards />
       </section>
+
+      <div className="pt-14 pb-20">
+        <LatestFromLab />
+      </div>
     </div>
   );
 }

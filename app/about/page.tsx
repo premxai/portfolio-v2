@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { Breadcrumb } from "@/components/ui";
-import { Credentials, ExperienceTable } from "@/components/profile";
+import { ExperienceBrief } from "@/components/profile";
 import { environments, evaluations, runs } from "@/data/lab";
 import { site } from "@/data/site";
 
@@ -134,10 +134,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <div className="pb-16">
-        <ExperienceTable />
-      </div>
-      <Credentials />
+      <ExperienceBrief />
     </div>
   );
 }

@@ -176,18 +176,22 @@ export function BeforeAfter({
               </span>
             </div>
             <div className={cn("relative mt-3 h-2.5 w-full", track)}>
-              <div
-                className="absolute top-1/2 h-px -translate-y-1/2 bg-[color:var(--color-fg-subtle)]"
-                style={{ left: `${Math.min(r.from, r.to)}%`, width: `${Math.abs(r.to - r.from)}%` }}
-              />
-              <span
-                className={cn("absolute top-1/2 size-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full", GREY)}
-                style={{ left: `${r.from}%` }}
-              />
-              <span
-                className={cn("absolute top-1/2 size-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full ring-2 ring-[color:var(--color-bg)]", ACCENT)}
-                style={{ left: `${r.to}%` }}
-              />
+              {/* Inset by the dot radius so a dot at 0% or 100% stays inside the track
+                  (otherwise it pushes the page wider than a phone screen). */}
+              <div className="absolute inset-y-0 inset-x-[7px]">
+                <div
+                  className="absolute top-1/2 h-px -translate-y-1/2 bg-[color:var(--color-fg-subtle)]"
+                  style={{ left: `${Math.min(r.from, r.to)}%`, width: `${Math.abs(r.to - r.from)}%` }}
+                />
+                <span
+                  className={cn("absolute top-1/2 size-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full", GREY)}
+                  style={{ left: `${r.from}%` }}
+                />
+                <span
+                  className={cn("absolute top-1/2 size-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full ring-2 ring-[color:var(--color-bg)]", ACCENT)}
+                  style={{ left: `${r.to}%` }}
+                />
+              </div>
             </div>
             {r.note && <p className="mt-1.5 font-mono text-xs text-[color:var(--color-fg-subtle)]">{r.note}</p>}
           </li>

@@ -34,7 +34,10 @@ export function ProjectThumb({
   const resolvedVideo = videoSrc ?? (size === "hero" ? project.heroVideo : undefined);
 
   const fit = size === "hero" ? project.heroFit ?? "cover" : "cover";
-  const objectFitClass = fit === "contain" ? "object-contain" : "object-cover";
+  // Contained screenshots sit inset on the paper surface, like a framed figure,
+  // instead of running edge to edge (a dark terminal shot otherwise reads as a slab).
+  const objectFitClass =
+    fit === "contain" ? "object-contain p-6 md:p-12 drop-shadow-sm" : "object-cover";
 
   const wrapperBase =
     size === "hero"

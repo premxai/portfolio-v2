@@ -305,7 +305,7 @@ export const githubProjects: GithubProject[] = [
       "Production routing across 3 foundation models at Concentrix + Webhelp, cutting p95 latency from 4s to 1.5s.",
     tags: "LiteLLM · Bedrock · case study",
     href: "/projects/llm-routing",
-    thumb: "/projects/llm-routing.png",
+    thumb: "/images/thumbs/llm-routing.webp",
   },
   {
     title: "QuantRAG",

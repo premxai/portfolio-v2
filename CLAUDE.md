@@ -19,44 +19,49 @@ This is a content-driven personal portfolio (Next.js 16 App Router, React 19, Ty
 
 All site content lives in `data/*.ts` and is imported by pages:
 
-- `data/site.ts`: name, role, tagline, email, social links. Used by `app/layout.tsx` for global metadata and the hero.
-- `data/projects.ts`: the `projects` array. `featuredProjects` is the filtered subset shown on the home page.
-- `data/experience.ts`, `data/publications.ts`, `data/skills.ts`: analogous lists rendered by home-page sections.
+- `data/site.ts`: name, role, tagline, email, social links. Used by `app/layout.tsx` for metadata.
+- `data/lab.ts`: environments, post-training runs and evaluation suites. Each `Artifact` has card fields and an optional `detail` (sections built from typed blocks: `p`, `schema`, `table`, `callout`, `bars`). Only artifacts with `detail` get a page; the others link to `readHref`.
+- `data/projects.ts`: `projects` (case studies and album cards; `albumProjects` sets the /projects order) and `githubProjects` (the compact repo list).
+- `data/papers.ts`, `data/articles.ts`, `data/experience.ts`, `data/certifications.ts`.
 
-**Adding a project**: append to `projects` in `data/projects.ts`. It appears automatically on `/work` (grouped by `category`, ordered per `categoryOrder` in [app/work/page.tsx](app/work/page.tsx)). To surface it on the home page set `featured: true`. To give it a dedicated case study, set `hasCaseStudy: true` and create `app/work/<slug>/page.tsx`. `ProjectCard` then routes to `/work/<slug>` instead of the external `demo`/`repo` URL.
+Honesty rules for content: no invented numbers. Unverified results use the amber tone and say so; missing fields read "To be published".
+
+**Adding a project**: append to `projects`, set `album`, `area` and `badge`, and add the slug to `albumOrder`. For a case study set `hasCaseStudy: true` and create `app/projects/<slug>/page.tsx`.
+
+**Adding a Lab artifact**: append to `environments`, `runs` or `evaluations` in `data/lab.ts`. Add `detail` to get a page at `/lab/<section>/<slug>` (static params come from the data).
 
 ### Routes
 
-- `app/page.tsx`: home (Hero, FeaturedWork, Experience, Publications, Contact composed inline as local functions).
-- `app/work/page.tsx`: all projects, grouped by category.
-- `app/work/<slug>/page.tsx`: long-form case studies. Each one uses `<CaseStudyHeader>` (which renders the project hero/thumb by looking up the slug in `projects`) followed by content composed from `<Section>`, `<Prose>`, `<Metric>`.
-- `app/about/page.tsx`: bio.
+- `/`: home (hero plus the three Lab section cards).
+- `/lab`, `/lab/environments`, `/lab/post-training`, `/lab/evaluations`, and `[slug]` detail pages.
+- `/projects` and `/projects/<slug>` case studies. `/work` and `/work/:slug` redirect here (see `next.config.ts`).
+- `/writing`, `/writing/lightweight-channel-attention`, `/writing/transformer-from-scratch`.
+- `/about`, `/resume`, `/experience/[slug]`.
 
 ### Styling system (Tailwind v4, CSS-first)
 
-[app/globals.css](app/globals.css) is the single source of design truth. It uses `@theme` to expose tokens to Tailwind (`--color-bg`, `--color-fg`, `--color-fg-muted`, `--color-fg-subtle`, `--color-accent`, `--color-border-strong`, etc.) which are themselves bound to plain CSS variables defined under `:root, [data-theme="dark"]` and `[data-theme="light"]`.
+[app/globals.css](app/globals.css) is the single source of design truth: warm paper, forest green, Source Serif 4 and IBM Plex Mono, light only. Named tokens are exposed to Tailwind as `bg-paper`, `bg-surface`, `bg-card`, `border-rule`, `border-rule-strong`, `text-muted`, `text-ink`, `text-forest`, `bg-forest-deep`, `bg-forest-soft`, `text-amber`, `border-amber-line`. The older names (`--color-fg`, `--color-accent`, ...) still map onto the palette so the long-form case studies keep working.
 
-Two important conventions:
+Amber is reserved for unverified or in-progress states. Don't introduce raw hex values in components; add a token first.
 
-1. **Use the design tokens, not raw colors.** Components reference them as `text-[color:var(--color-fg-muted)]`, `bg-[color:var(--color-accent)]`, etc. Don't introduce new hex values in components; add a token in `globals.css` first.
-2. **Theming is controlled by `next-themes` via the `data-theme` attribute** (configured in [components/theme-provider.tsx](components/theme-provider.tsx), default `dark`, `enableSystem={false}`). Light mode is fully defined in `globals.css`; any new color must have both dark and light variants there. The theme toggle uses a View Transitions circular wipe (`html.theme-wiping` + `theme-wipe-{x,y,r}` CSS vars set on click; see the `theme-wipe-in` keyframes in `globals.css`).
-
-`container-page` and `container-prose` (defined as `@layer components`) are the standard width wrappers. `section-label` is the small mono uppercase label style used for `// section` headers. Class merging uses the [lib/cn.ts](lib/cn.ts) helper (`clsx` + `tailwind-merge`).
+Shared utilities: `container-page`, `container-prose`, `section-label`, `eyebrow`, `link-forest`, `link-quiet`, `btn-primary`, `btn-outline`, `btn-quiet`, `print` (the stippled cover frame). Class merging uses [lib/cn.ts](lib/cn.ts).
 
 ### Layout shell
 
-[app/layout.tsx](app/layout.tsx) wires Geist fonts as CSS variables, applies the `ThemeProvider`, and renders `<Nav>` / `<main>` / `<Footer>`. Two decorative components, `<GradientDescentBackground>` and `<SkillsMarquee>`, are wrapped in `<HomeOnly>`, a client component that reads `usePathname()` and returns `null` off the home route. When adding a home-only flourish, follow that pattern rather than mounting it from `app/page.tsx`.
+[app/layout.tsx](app/layout.tsx) loads the fonts with `next/font/google` and renders `<SiteHeader>` (Lab disclosure with Escape and outside-click close, plus a full-screen mobile menu), `<main>`, and `<SiteFooter>`.
+
+Shared building blocks: `components/ui.tsx` (Breadcrumb, PageHeading, ExtLink, RowList, StatusTag), `components/lab/*` (cards, detail page, blocks, log), and `components/profile.tsx` (experience table, credentials).
 
 ### Path alias
 
-`@/*` resolves to the repo root ([tsconfig.json](tsconfig.json)). Use `@/components/...`, `@/data/...`, `@/lib/...` rather than relative paths.
+`@/*` resolves to the repo root ([tsconfig.json](tsconfig.json)).
 
 ### Public assets
 
-`public/resume.pdf`, `public/profile.png`, `public/og-image.png`, `public/mountains.png`. The mountains image is reused for both themes via a CSS `filter: invert(...)` flip in light mode (`.mountains-image` rule in `globals.css`).
+`public/images/` holds the stippled covers (`lab/`, `albums/`, `thumbs/`, `writing/`, `about/`, plus `hero-stack.webp` and the three section covers). `public/projects/` holds case-study media. `public/resume.pdf` backs the Download button on `/resume`.
 
 ## Conventions
 
 - Framer Motion is in deps but used sparingly. Prefer CSS transitions and the existing hover patterns (single underline / accent color shift) over new animation primitives.
-- Mono font (`var(--font-mono)`) for metadata, dates, labels, and small UI text; sans for body and titles.
+- Mono font for metadata, dates, labels, and small UI text; serif for body and titles.
 - All external links use `target="_blank" rel="noopener noreferrer"`.

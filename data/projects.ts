@@ -34,6 +34,16 @@ export type Project = {
    *   screenshots that shouldn't be cropped.
    */
   heroFit?: "cover" | "contain";
+  /** Stippled album cover used on the Projects grid and case-study header. */
+  album?: string;
+  /** Short area label shown on the album card, e.g. "Agent infrastructure". */
+  area?: string;
+  /** Status label shown on the album card, e.g. "Live · 2026". */
+  badge?: { mark: string; label: string };
+  /** Album card copy when it differs from the case-study tagline. */
+  cardTagline?: string;
+  /** Extra links shown on the album card besides Case study / Live / GitHub. */
+  cardLinks?: { label: string; href: string }[];
 };
 
 export const projects: Project[] = [
@@ -56,6 +66,9 @@ export const projects: Project[] = [
     image: "/projects/kerna-work.webp",
     hero: "/projects/kerna-hero.png",
     heroFit: "contain",
+    album: "/images/albums/kerna.webp",
+    area: "Agent infrastructure",
+    badge: { mark: "●", label: "Live · 2026" },
   },
   {
     slug: "jobclaw",
@@ -76,6 +89,10 @@ export const projects: Project[] = [
     image: "/projects/nori-work.webp",
     hero: "/projects/jobclaw-hero.png",
     heroFit: "contain",
+    album: "/images/albums/nori.webp",
+    area: "Job discovery",
+    badge: { mark: "●", label: "Live · 2026" },
+    cardTagline: "AI job discovery backed by a registry of 31,000+ companies, now growing into Norinote, a personal job agent.",
   },
   {
     slug: "cryo",
@@ -96,6 +113,10 @@ export const projects: Project[] = [
     image: "/projects/cryo-work.webp",
     hero: "/projects/cryo-hero.jpg",
     heroFit: "contain",
+    album: "/images/albums/cryo.webp",
+    area: "Search",
+    badge: { mark: "●", label: "Live · 2026" },
+    cardTagline: "Search a frozen pre-2022 web corpus with BM25, semantic reranking, provenance and agent-ready MCP tools.",
   },
   {
     slug: "emotion-engine",
@@ -115,6 +136,9 @@ export const projects: Project[] = [
     image: "/projects/emotion-engine-work.webp",
     hero: "/projects/emotion-engine-hero.png",
     heroVideo: "/projects/emotion-engine-hero.mp4",
+    album: "/images/albums/emotion-engine.webp",
+    area: "Multi-agent simulation",
+    badge: { mark: "○", label: "Research · 2026" },
   },
   {
     slug: "llm-routing",
@@ -143,6 +167,7 @@ export const projects: Project[] = [
     category: "Tooling",
     stack: ["TypeScript", "Node.js", "VS Code API", "LLM APIs"],
     outcome: "Completed 68% of previously failed benchmark tasks",
+    cardLinks: [{ label: "Marketplace", href: "https://marketplace.visualstudio.com/items?itemName=premxai.packai" }],
     repo: "https://github.com/premxai/PackAI",
     demo: "https://marketplace.visualstudio.com/items?itemName=premxai.packai",
     featuredVideo: "/projects/packai-home.mp4",
@@ -150,6 +175,10 @@ export const projects: Project[] = [
     image: "/projects/packai-work.webp",
     hero: "/projects/packai-hero.png",
     heroFit: "contain",
+    album: "/images/albums/packai.webp",
+    area: "Developer tools",
+    badge: { mark: "●", label: "Shipped · 2026" },
+    cardTagline: "VS Code extension that runs Claude, Copilot and Codex in parallel using DAG planning.",
   },
   {
     slug: "sushi",
@@ -169,6 +198,9 @@ export const projects: Project[] = [
     image: "/projects/sushi-work.webp",
     hero: "/projects/sushi.png",
     heroFit: "contain",
+    album: "/images/albums/sushi.webp",
+    area: "Data tools",
+    badge: { mark: "●", label: "Live · 2026" },
   },
   {
     slug: "papermind",
@@ -202,91 +234,124 @@ export const projects: Project[] = [
     hero: "/projects/agloe-hero.png",
     heroVideo: "/projects/agloe-hero.mp4",
     heroFit: "contain",
+    album: "/images/albums/agloe.webp",
+    area: "Agent provenance",
+    badge: { mark: "○", label: "Research · 2026" },
+  },
+  {
+    slug: "prism",
+    title: "Prism",
+    tagline:
+      "Point at anything on your screen and watch it teach: model-chosen lessons drawn step by step over your own window.",
+    year: "2026",
+    period: "2026",
+    status: "live",
+    category: "Tooling",
+    stack: ["TypeScript", "Screen Capture API", "KaTeX", "zod"],
+    outcome: "Every step schema-checked | LaTeX validated | no install",
+    repo: "https://github.com/premxai/Prism",
+    demo: "https://prism-silk-seven.vercel.app",
+    album: "/images/albums/prism.webp",
+    area: "Learning tools",
+    badge: { mark: "●", label: "Live · New" },
+  },
+  {
+    slug: "bridge",
+    title: "Bridge",
+    tagline:
+      "When something breaks between companies, each company’s own agent fixes it together and ships a PR a human approves.",
+    year: "2026",
+    period: "2026",
+    status: "research",
+    category: "Tooling",
+    stack: ["Agent Relay", "Freestyle VMs", "GitHub"],
+    outcome: "3 companies | 3 coding agents | 1 shared incident file",
+    repo: "https://github.com/premxai/bridge-platform",
+    album: "/images/albums/bridge.webp",
+    area: "Multi-agent ops",
+    badge: { mark: "◆", label: "Hackathon · New" },
   },
 ];
 
 export const featuredProjects = projects.filter((p) => p.featured);
 
-const flagshipSlugs = new Set([
-  "kerna",
-  "jobclaw",
-  "cryo",
-  "emotion-engine",
-  "packai",
-  "sushi",
-  "agloe",
-]);
+/** The nine album cards on /projects, in display order. */
+const albumOrder = ["kerna", "jobclaw", "cryo", "prism", "emotion-engine", "packai", "sushi", "agloe", "bridge"];
 
-export const flagshipProjects = projects.filter((project) =>
-  flagshipSlugs.has(project.slug),
-);
+export const albumProjects = albumOrder.map((slug) => projects.find((p) => p.slug === slug)!);
 
 export type GithubProject = {
   title: string;
   description: string;
-  stack: string[];
-  repo: string;
+  tags: string;
+  repo?: string;
+  /** Internal page (case study or essay). When set, the row links here. */
   href?: string;
-  demo?: string;
-  status?: string;
-  image?: string;
-  imageFit?: "cover" | "contain";
+  thumb: string;
 };
 
 export const githubProjects: GithubProject[] = [
   {
+    title: "Ripple",
+    description:
+      "Test a launch video on a town of ten AI residents, each running a model from a different lab, before you post it.",
+    tags: "Multi-agent · hackathon",
+    repo: "https://github.com/premxai/Ripple",
+    thumb: "/images/thumbs/ripple.webp",
+  },
+  {
+    title: "Multi-Model LLM Routing",
+    description:
+      "Production routing across 3 foundation models at Concentrix + Webhelp, cutting p95 latency from 4s to 1.5s.",
+    tags: "LiteLLM · Bedrock · case study",
+    href: "/projects/llm-routing",
+    thumb: "/images/thumbs/llm-routing.webp",
+  },
+  {
     title: "QuantRAG",
     description:
-      "Grounded financial research copilot over SEC filings with four retrieval modes, claim-level hallucination checks, and abstention.",
-    stack: ["Python", "FastAPI", "FAISS", "BM25", "Cross-encoder", "SQLite"],
+      "Grounded financial research copilot over SEC filings, with claim-level hallucination checks and abstention.",
+    tags: "FAISS · BM25 · cross-encoder",
     repo: "https://github.com/premxai/quantrag",
-    image: "/projects/archive/quantrag.png",
+    thumb: "/images/thumbs/quantrag.webp",
   },
   {
     title: "PaperMind",
     description:
-      "Research assistant that coordinates specialized agents for literature, methods, results, critique, and research-gap synthesis.",
-    stack: ["Python", "FastAPI", "Streamlit", "FAISS", "PyPDF"],
+      "Research assistant that coordinates agents for literature, methods, results, critique and research-gap synthesis.",
+    tags: "FastAPI · Streamlit · FAISS",
     repo: "https://github.com/premxai/papermind",
-    href: "/work/papermind",
-    image: "/projects/papermind-work.webp",
-    imageFit: "contain",
+    href: "/projects/papermind",
+    thumb: "/images/thumbs/papermind.webp",
   },
   {
     title: "Transformer from Scratch",
     description:
-      "Encoder-decoder transformer implemented with basic PyTorch tensor operations, including attention, masks, and positional encoding.",
-    stack: ["Python", "PyTorch", "Multi-head attention", "Transformers"],
+      "Encoder–decoder transformer written with raw PyTorch tensor ops: attention, masks, positional encoding.",
+    tags: "PyTorch · paired with an essay",
     repo: "https://github.com/premxai/transformer-from-scratch",
     href: "/writing/transformer-from-scratch",
-    image: "/projects/transformer-work.webp",
-    imageFit: "contain",
+    thumb: "/images/thumbs/transformer.webp",
   },
   {
     title: "Video Search Platform",
-    description:
-      "Natural-language video search using scene detection, CLIP embeddings, timestamped matches, and Qdrant vector retrieval.",
-    stack: ["FastAPI", "PyTorch", "CLIP", "Qdrant", "OpenCV", "React"],
+    description: "Natural-language video search with scene detection, CLIP embeddings and timestamped matches.",
+    tags: "CLIP · Qdrant · OpenCV · React",
     repo: "https://github.com/premxai/video-search-platform",
-    image: "/projects/video-search-work.webp",
-    imageFit: "contain",
+    thumb: "/images/thumbs/video-search.webp",
   },
   {
     title: "Document Intelligence System",
-    description:
-      "Multi-agent document processing for OCR, structured extraction, semantic search, and grounded question answering.",
-    stack: ["Python", "LangGraph", "Qdrant", "Tesseract", "FastAPI"],
+    description: "Multi-agent document processing: OCR, structured extraction, semantic search and grounded question answering.",
+    tags: "LangGraph · Qdrant · Tesseract",
     repo: "https://github.com/premxai/document-intelligence-system",
-    image: "/projects/document-intelligence-work.webp",
-    imageFit: "contain",
+    thumb: "/images/thumbs/document-intelligence.webp",
   },
   {
     title: "Kubernetes MLOps Pipeline",
-    description:
-      "Reference pipeline for training, deployment, artifact tracking, monitoring, and infrastructure automation on Kubernetes.",
-    stack: ["Python", "Kubernetes", "Terraform", "FastAPI", "MLflow", "Prometheus"],
+    description: "Reference pipeline for training, deployment, artifact tracking and monitoring on Kubernetes.",
+    tags: "Terraform · MLflow · Prometheus",
     repo: "https://github.com/premxai/Production-MLOps-Pipeline-Kubernetes",
-    image: "/projects/kubernetes-mlops-work.webp",
-    imageFit: "contain",
+    thumb: "/images/thumbs/kubernetes-mlops.webp",
   },
 ];

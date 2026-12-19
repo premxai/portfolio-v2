@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { ArrowLeft, Github } from "lucide-react";
+import Image from "next/image";
+import { Breadcrumb } from "@/components/ui";
 import { Prose } from "@/components/prose";
 
 export const metadata: Metadata = {
@@ -12,39 +12,45 @@ export const metadata: Metadata = {
 export default function TransformerFromScratchPage() {
   return (
     <article>
-      <header className="container-page pt-16 pb-12">
-        <Link
-          href="/writing"
-          className="inline-flex items-center gap-1.5 font-mono text-xs text-[color:var(--color-fg-muted)] hover:text-[color:var(--color-accent)] transition-colors mb-10"
-        >
-          <ArrowLeft className="size-3.5" /> back to writing
-        </Link>
-        <p className="section-label mb-4">// article · ml fundamentals</p>
-        <h1 className="text-4xl md:text-6xl font-medium tracking-tight text-balance max-w-4xl">
-          Transformer from Scratch
-        </h1>
-        <p className="mt-6 text-lg md:text-xl text-[color:var(--color-fg-muted)] max-w-3xl text-pretty">
-          Reimplementing &ldquo;Attention Is All You Need&rdquo; in raw PyTorch:
-          what finally clicked, and what I got wrong the first three times.
-        </p>
-        <dl className="mt-10 grid grid-cols-2 md:grid-cols-4 gap-6 text-sm">
-          <Meta term="Published" value="April 2025" />
-          <Meta term="Reading time" value="~12 min" />
-          <Meta term="Stack" value="PyTorch · Python" />
-          <Meta
-            term="Code"
-            value={
-              <a
-                href="https://github.com/premxai/transformer-from-scratch"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-[color:var(--color-accent)] hover:underline"
-              >
-                GitHub <Github className="size-3.5" />
-              </a>
-            }
+      <header className="container-page">
+        <div className="mx-auto flex max-w-[880px] flex-col gap-5 pt-12 md:pt-14">
+          <Breadcrumb items={[{ label: "Writing", href: "/writing" }, { label: "ML fundamentals" }]} />
+          <h1 className="t-h1 font-medium tracking-[-0.025em] text-balance">
+            Transformer from Scratch
+          </h1>
+          <p className="t-lede text-muted text-pretty">
+            Reimplementing &ldquo;Attention Is All You Need&rdquo; in raw PyTorch: what finally clicked, and what
+            I got wrong the first three times.
+          </p>
+          <dl className="mt-2 grid grid-cols-2 border-t border-ink border-b border-b-rule md:grid-cols-4">
+            <Meta term="Published" value="April 2025" />
+            <Meta term="Reading time" value="~12 min" />
+            <Meta term="Stack" value="PyTorch · Python" />
+            <Meta
+              term="Code"
+              value={
+                <a
+                  href="https://github.com/premxai/transformer-from-scratch"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="link-forest"
+                >
+                  GitHub ↗
+                </a>
+              }
+            />
+          </dl>
+        </div>
+        <div className="print mx-auto mt-10 aspect-[16/7] w-full max-w-[1100px] max-md:aspect-[16/9]">
+          <Image
+            src="/images/writing/transformer.webp"
+            alt="Stippled print of an encoder–decoder stack of attention layers"
+            fill
+            priority
+            sizes="(min-width: 1200px) 1100px, 100vw"
+            className="object-cover"
           />
-        </dl>
+        </div>
       </header>
 
       <Prose>
@@ -181,11 +187,9 @@ export default function TransformerFromScratchPage() {
 
 function Meta({ term, value }: { term: string; value: React.ReactNode }) {
   return (
-    <div>
-      <dt className="font-mono text-xs uppercase tracking-wider text-[color:var(--color-fg-subtle)] mb-1">
-        {term}
-      </dt>
-      <dd className="text-[color:var(--color-fg)]">{value}</dd>
+    <div className="flex flex-col gap-1.5 py-4 pr-4">
+      <dt className="eyebrow">{term}</dt>
+      <dd className="text-[16px] leading-[22px] text-ink">{value}</dd>
     </div>
   );
 }

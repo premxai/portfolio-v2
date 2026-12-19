@@ -1,8 +1,8 @@
 export const site = {
   name: "Prem Babu Kanaparthi",
   shortName: "Prem Kanaparthi",
-  role: "AI/ML Engineer",
-  tagline: "Reliable LLM, agent, retrieval, evaluation, and applied machine learning systems.",
+  role: "Independent AI researcher",
+  tagline: "RL environments, verifiable evals, and post-training systems. Built in the open by Prem Kanaparthi.",
   ethos: "Simple systems scale better than clever ones.",
   location: "United States",
   email: "prem.b.kanaparthi@gmail.com",

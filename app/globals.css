@@ -1,6 +1,33 @@
 @import "tailwindcss";
 
+/* ---------------------------------------------------------------------------
+   premxai design system, 2027 redesign.
+   A scientific journal crossed with a personal open-source lab: warm paper,
+   forest-green ink, Source Serif 4 + IBM Plex Mono, stippled prints and thin
+   rules. Light only.
+
+   The older token names (--bg, --fg, --accent, ...) are kept and mapped onto
+   the new palette, so long-form case studies written against them pick up the
+   new look without per-page edits. New code should prefer the named tokens
+   (paper, ink, forest, rule, ...).
+--------------------------------------------------------------------------- */
+
 @theme {
+  /* Named palette */
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-card: var(--card);
+  --color-rule: var(--rule);
+  --color-rule-strong: var(--rule-strong);
+  --color-muted: var(--muted);
+  --color-ink: var(--ink);
+  --color-forest: var(--forest);
+  --color-forest-deep: var(--forest-deep);
+  --color-forest-soft: var(--forest-soft);
+  --color-amber: var(--amber);
+  --color-amber-line: var(--amber-line);
+
+  /* Legacy names, mapped onto the palette */
   --color-bg: var(--bg);
   --color-bg-elev: var(--bg-elev);
   --color-bg-section: var(--bg-section);
@@ -13,79 +40,72 @@
   --color-accent-soft: var(--accent-soft);
   --color-contour: var(--contour);
 
-  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system,
-    "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, "SF Mono",
-    Menlo, Consolas, "Liberation Mono", monospace;
+  --font-serif: var(--font-source-serif), "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-source-serif), "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-mono: var(--font-plex-mono), "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo,
+    Consolas, monospace;
 
-  --container-prose: 42rem;
-  --container-page: 72rem;
+  --container-prose: 47rem;
+  --container-reading: 45rem;
+  --container-page: 90rem;
 }
 
 :root,
+[data-theme="light"],
 [data-theme="dark"] {
-  --bg: #0a0a0a;
-  --bg-elev: #111111;
-  --bg-section: #0d1117;
-  --fg: #fafafa;
-  --fg-muted: #a1a1a1;
-  --fg-subtle: #6b6b6b;
-  --border: #1f1f1f;
-  --border-strong: #2a2a2a;
-  --accent: #fb923c;
-  --accent-soft: #fb923c1a;
-  --grain: rgba(255, 255, 255, 0.025);
-  /* Faint contour-line color for the loss-surface topography behind the
-     home page descent. */
-  --contour: rgba(255, 255, 255, 0.09);
-  color-scheme: dark;
-}
+  --paper: #faf8f2;
+  --surface: #f0eee5;
+  --card: #fffdf8;
+  --rule: #d7dad1;
+  --rule-strong: #899e90;
+  --muted: #586158;
+  --ink: #171c19;
+  --forest: #174b38;
+  --forest-deep: #0f3b2e;
+  --forest-soft: #dde6dc;
+  /* Amber marks unverified numbers. The text tone is darkened to keep 4.5:1
+     contrast on paper; the line tone is for borders and rules only. */
+  --amber: #8a5226;
+  --amber-line: #b87545;
 
-[data-theme="light"] {
-  --bg: #fafafa;
-  --bg-elev: #f4f4f5;
-  --bg-section: #fafafa;
-  --fg: #0a0a0a;
-  --fg-muted: #525252;
-  --fg-subtle: #737373;
-  --border: #e5e5e5;
-  --border-strong: #d4d4d8;
-  --accent: #ea580c;
-  --accent-soft: #ea580c14;
-  --grain: rgba(0, 0, 0, 0.04);
-  --contour: rgba(0, 0, 0, 0.1);
+  --bg: var(--paper);
+  --bg-elev: var(--surface);
+  --bg-section: var(--paper);
+  --fg: var(--ink);
+  --fg-muted: var(--muted);
+  --fg-subtle: #646d64;
+  --border: var(--rule);
+  --border-strong: var(--rule-strong);
+  --accent: var(--forest);
+  --accent-soft: var(--forest-soft);
+  --contour: rgba(23, 28, 25, 0.08);
   color-scheme: light;
 }
 
 @layer base {
   html,
   body {
-    background-color: var(--bg);
-    color: var(--fg);
-    font-family: var(--font-sans);
+    background-color: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-serif);
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
 
-  /*
-   * Inner-page background. Toggled by <PageBackground /> in the layout,
-   * which sets data-page="section" on the body for /work, /writing, /about
-   * (and their nested routes) so they read as a softer designed-dark
-   * instead of pitch black. Home keeps `--bg` underneath the mountains
-   * overlay.
-   */
-  body[data-page="section"] {
-    background-color: var(--bg-section);
-  }
-
   ::selection {
-    background-color: var(--accent);
-    color: var(--bg);
+    background-color: var(--forest);
+    color: var(--card);
   }
 
   a {
     color: inherit;
     text-decoration: none;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--forest);
+    outline-offset: 3px;
+    border-radius: 2px;
   }
 }
 
@@ -95,7 +115,7 @@
     width: 100%;
     max-width: var(--container-page);
     margin-inline: auto;
-    padding-inline: 1.5rem;
+    padding-inline: clamp(1.25rem, 5vw, 4.5rem);
   }
 
   .container-prose {
@@ -103,21 +123,132 @@
     width: 100%;
     max-width: var(--container-prose);
     margin-inline: auto;
-    padding-inline: 1.5rem;
+    padding-inline: 1rem;
   }
 
+  /* Small mono uppercase label, e.g. breadcrumbs and column heads. */
   .section-label {
     font-family: var(--font-mono);
     font-size: 0.75rem;
+    line-height: 1rem;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: var(--fg-subtle);
+    color: var(--muted);
+  }
+
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    line-height: 0.875rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .link-forest {
+    color: var(--forest);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+  }
+  .link-forest:hover {
+    color: var(--forest-deep);
+  }
+
+  .link-quiet {
+    transition: color 150ms ease;
+  }
+  .link-quiet:hover {
+    color: var(--forest);
+  }
+
+  .btn-primary,
+  .btn-outline,
+  .btn-quiet {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    height: 2.625rem;
+    padding-inline: 1.25rem;
+    border-radius: 8px;
+    font-size: 0.9375rem;
+    line-height: 1.25rem;
+    white-space: nowrap;
+    transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+  }
+  .btn-primary {
+    background: var(--forest);
+    color: var(--card);
+  }
+  .btn-primary:hover {
+    background: var(--forest-deep);
+  }
+  .btn-outline {
+    border: 1px solid var(--ink);
+    color: var(--ink);
+  }
+  .btn-outline:hover {
+    background: var(--ink);
+    color: var(--card);
+  }
+  .btn-quiet {
+    border: 1px solid var(--rule-strong);
+    color: var(--ink);
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+  }
+  .btn-quiet:hover {
+    border-color: var(--ink);
   }
 
   .hairline {
-    border-color: var(--border);
+    border-color: var(--rule);
+  }
+
+  /* Stippled print frame used by every cover image. */
+  .print {
+    position: relative;
+    overflow: hidden;
+    border-radius: 12px;
+    background: var(--forest-deep);
   }
 }
+
+/* Fluid type scale. Sizes are tuned so a 1280px laptop window reads like the
+   1440 design, and phones get their own floor. */
+@utility t-display {
+    font-size: clamp(2.5rem, 1.34rem + 2.4vw, 3.5rem);
+    line-height: 1.08;
+  }
+@utility t-h1 {
+    font-size: clamp(2.125rem, 1rem + 2.2vw, 3rem);
+    line-height: 1.1;
+  }
+@utility t-feature {
+    font-size: clamp(1.75rem, 1rem + 1.3vw, 2.25rem);
+    line-height: 1.16;
+  }
+@utility t-h2 {
+    font-size: clamp(1.5rem, 1rem + 0.9vw, 1.875rem);
+    line-height: 1.22;
+  }
+@utility t-h3 {
+    font-size: clamp(1.25rem, 0.75rem + 0.75vw, 1.5rem);
+    line-height: 1.25;
+  }
+@utility t-h4 {
+    font-size: clamp(1.125rem, 0.8rem + 0.5vw, 1.375rem);
+    line-height: 1.3;
+  }
+@utility t-lede {
+    font-size: clamp(1.0625rem, 0.8rem + 0.4vw, 1.1875rem);
+    line-height: 1.55;
+  }
+@utility t-body {
+    font-size: clamp(1rem, 0.85rem + 0.25vw, 1.0625rem);
+    line-height: 1.7;
+  }
 
 @layer utilities {
   .text-balance {
@@ -128,91 +259,173 @@
   }
 }
 
-/* ---------------------------------------------------------------------------
-   Mountains background image. No longer used by the home background, which
-   now renders a live contour map of a real loss surface instead (see
-   components/gradient-descent-background.tsx). Left in place in case a
-   future page wants the same photo treatment; the asset stays in public/.
---------------------------------------------------------------------------- */
-.mountains-image {
-  background-image: url("/mountains.png");
-  background-size: cover;
-  background-position: 52% center;
-  background-repeat: no-repeat;
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
-[data-theme="light"] .mountains-image {
-  filter: invert(1) hue-rotate(180deg) brightness(1.08) saturate(0.6);
+/* ------------------------------------------------------------------------- */
+/* Home hero: one plane splits into Build / Train / Evaluate                  */
+/* Base styles are the settled state; [data-phase="play"] runs the intro.     */
+/* ------------------------------------------------------------------------- */
+.hero-stack .hs-layer {
+  position: absolute;
+  inset: 0;
+  transition:
+    transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1),
+    opacity 0.35s ease;
+}
+.hero-stack .hs-ring,
+.hero-stack .hs-pill {
+  transition: opacity 0.35s ease;
+}
+.hero-stack .hs-arrow {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+.hero-stack[data-phase="wait"] .hs-fade {
+  opacity: 0;
 }
 
-/* ---------------------------------------------------------------------------
-   Skills marquee: left-to-right infinite scroll.
-   The track contains the list twice; animating translateX from -50% to 0
-   moves content rightward and loops seamlessly because the duplicate
-   ends up exactly where the original started.
---------------------------------------------------------------------------- */
-@keyframes marquee-right {
+.hero-stack[data-phase="play"] .hs-evaluate {
+  animation: hs-evaluate 1.5s both;
+}
+.hero-stack[data-phase="play"] .hs-train {
+  animation: hs-train 1.5s both;
+}
+.hero-stack[data-phase="play"] .hs-build {
+  animation: hs-build 1.5s both;
+}
+.hero-stack[data-phase="play"] .hs-ring {
+  animation: hs-fade-in 0.7s 1.1s both;
+}
+.hero-stack[data-phase="play"] .hs-arrow {
+  animation: hs-draw 0.5s 1.15s cubic-bezier(0.3, 0, 0.2, 1) both;
+}
+.hero-stack[data-phase="play"] .hs-arrowhead {
+  animation: hs-fade-in 0.25s 1.55s both;
+}
+.hero-stack[data-phase="play"] .hs-pill {
+  animation: hs-pill 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.hero-stack[data-phase="play"] .hs-pill-build {
+  animation-delay: 1.3s;
+}
+.hero-stack[data-phase="play"] .hs-pill-train {
+  animation-delay: 1.45s;
+}
+.hero-stack[data-phase="play"] .hs-pill-evaluate {
+  animation-delay: 1.6s;
+}
+.hero-stack[data-phase="done"] .hs-ring ellipse {
+  animation: hs-orbit 10s linear infinite;
+}
+
+/* hover or focus a layer (art or pill): lift it and trace its front edges.
+   Opacity is left alone on purpose: fading a layer makes Chrome repaint the
+   stipple art darker. */
+.hero-stack .hs-edge {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 0.45s cubic-bezier(0.3, 0, 0.2, 1);
+}
+.hero-stack[data-phase="done"][data-active="build"] .hs-build,
+.hero-stack[data-phase="done"][data-active="train"] .hs-train,
+.hero-stack[data-phase="done"][data-active="evaluate"] .hs-evaluate {
+  transform: translateY(-1.4%);
+}
+.hero-stack[data-phase="done"][data-active="build"] .hs-build .hs-edge,
+.hero-stack[data-phase="done"][data-active="train"] .hs-train .hs-edge,
+.hero-stack[data-phase="done"][data-active="evaluate"] .hs-evaluate .hs-edge {
+  stroke-dashoffset: 0;
+}
+.hero-stack .hs-caption {
+  opacity: 0;
+  transform: translateY(-3px);
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
+}
+.hero-stack[data-active="build"] .hs-pill-build .hs-caption,
+.hero-stack[data-active="train"] .hs-pill-train .hs-caption,
+.hero-stack[data-active="evaluate"] .hs-pill-evaluate .hs-caption {
+  opacity: 1;
+  transform: none;
+}
+
+@keyframes hs-evaluate {
+  0% {
+    opacity: 0;
+    transform: translateY(27.1%) scale(0.96);
+  }
+  22% {
+    opacity: 1;
+    transform: translateY(27.1%) scale(1);
+    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes hs-train {
+  0%,
+  26% {
+    opacity: 0;
+  }
+  50%,
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes hs-build {
+  0%,
+  24% {
+    opacity: 0;
+    transform: translateY(-27.9%);
+    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  45% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes hs-draw {
   from {
-    transform: translateX(-50%);
+    stroke-dashoffset: 1;
   }
   to {
-    transform: translateX(0);
+    stroke-dashoffset: 0;
   }
 }
-
-.marquee-track {
-  animation: marquee-right 55s linear infinite;
-  will-change: transform;
+@keyframes hs-fade-in {
+  from {
+    opacity: 0;
+  }
 }
-
-.marquee-track:hover {
-  animation-play-state: paused;
+@keyframes hs-pill {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+@keyframes hs-orbit {
+  to {
+    stroke-dashoffset: -130;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .marquee-track {
-    animation: none;
-    transform: translateX(-25%);
-  }
-}
-
-/* ---------------------------------------------------------------------------
-   Theme toggle: View Transitions circular wipe.
-   When supported, the new theme reveals from a growing circle centered on
-   the toggle button. The radius and origin are set on the html element as
-   CSS variables when the click fires.
---------------------------------------------------------------------------- */
-::view-transition-old(root),
-::view-transition-new(root) {
-  animation: none;
-  mix-blend-mode: normal;
-}
-
-::view-transition-old(root) {
-  z-index: 1;
-}
-::view-transition-new(root) {
-  z-index: 2;
-}
-
-html.theme-wiping::view-transition-new(root) {
-  animation: theme-wipe-in 600ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-@keyframes theme-wipe-in {
-  from {
-    clip-path: circle(0 at var(--theme-wipe-x, 50%) var(--theme-wipe-y, 50%));
-  }
-  to {
-    clip-path: circle(
-      var(--theme-wipe-r, 150vmax) at var(--theme-wipe-x, 50%)
-        var(--theme-wipe-y, 50%)
-    );
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html.theme-wiping::view-transition-new(root) {
-    animation: none;
+  .hero-stack,
+  .hero-stack * {
+    animation: none !important;
   }
 }

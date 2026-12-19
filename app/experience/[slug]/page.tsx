@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
+import { Breadcrumb } from "@/components/ui";
 import { Prose } from "@/components/prose";
 import { experience } from "@/data/experience";
 
@@ -35,27 +36,20 @@ export default async function ExperiencePage({ params }: ExperiencePageProps) {
 
   return (
     <article>
-      <header className="container-page pt-16 pb-8 md:pt-24">
-        <Link
-          href="/#experience"
-          className="mb-10 inline-flex items-center gap-1.5 font-mono text-xs text-[color:var(--color-fg-muted)] transition-colors hover:text-[color:var(--color-accent)]"
-        >
-          <ArrowLeft className="size-3.5" aria-hidden /> back to experience
-        </Link>
-
-        <p className="section-label mb-4">// experience · {item.company}</p>
-        <h1 className="max-w-4xl text-4xl font-medium tracking-tight text-balance md:text-6xl">
-          {item.role}
-        </h1>
-        <p className="mt-6 max-w-3xl text-lg text-pretty text-[color:var(--color-fg-muted)] md:text-xl">
-          {item.blurb}
-        </p>
-
-        <dl className="mt-10 grid grid-cols-1 gap-6 text-sm sm:grid-cols-3">
-          <Meta term="Organization" value={item.company} />
-          <Meta term="Period" value={`${item.start} – ${item.end}`} />
-          <Meta term="Location" value={item.location} />
-        </dl>
+      <header className="container-page">
+        <div className="mx-auto flex max-w-[880px] flex-col gap-5 pt-12 md:pt-14">
+          <Breadcrumb items={[{ label: "About", href: "/about#experience" }, { label: "Experience" }, { label: item.company }]} />
+          <h1 className="t-h1 font-medium tracking-[-0.025em] text-balance">
+            {item.role}
+          </h1>
+          <p className="t-lede text-muted text-pretty">{item.blurb}</p>
+          <dl className="mt-2 grid grid-cols-2 border-t border-ink border-b border-b-rule md:grid-cols-4">
+            <Meta term="Organization" value={item.company} />
+            <Meta term="Period" value={`${item.start} – ${item.end}`} />
+            <Meta term="Location" value={item.location} />
+            <Meta term="Outcome" value={item.outcome} />
+          </dl>
+        </div>
       </header>
 
       <Prose>
@@ -67,7 +61,7 @@ export default async function ExperiencePage({ params }: ExperiencePageProps) {
         </ul>
 
         <h2>Technical context</h2>
-        <p className="font-mono text-sm text-[color:var(--color-fg-muted)]">
+        <p className="font-mono text-sm text-muted">
           {item.stack.join(" · ")}
         </p>
 
@@ -85,11 +79,9 @@ export default async function ExperiencePage({ params }: ExperiencePageProps) {
 
 function Meta({ term, value }: { term: string; value: string }) {
   return (
-    <div>
-      <dt className="mb-1 font-mono text-xs uppercase tracking-wider text-[color:var(--color-fg-subtle)]">
-        {term}
-      </dt>
-      <dd>{value}</dd>
+    <div className="flex flex-col gap-1.5 py-4 pr-4">
+      <dt className="eyebrow">{term}</dt>
+      <dd className="text-[16px] leading-[22px] text-ink">{value}</dd>
     </div>
   );
 }

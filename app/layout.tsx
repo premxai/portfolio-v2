@@ -1,27 +1,35 @@
 import type { Metadata, Viewport } from "next";
-import { GeistSans } from "geist/font/sans";
-import { GeistMono } from "geist/font/mono";
+import { IBM_Plex_Mono, Source_Serif_4 } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
-import { Nav } from "@/components/nav";
-import { Footer } from "@/components/footer";
-import { ThemeProvider } from "@/components/theme-provider";
-import { SkillsMarquee } from "@/components/skills-marquee";
-import { GradientDescentBackground } from "@/components/gradient-descent-background";
-import { DescentAnnotations } from "@/components/descent-annotations";
-import { HomeOnly } from "@/components/home-only";
-import { PageBackground } from "@/components/page-background";
+import { SiteHeader } from "@/components/site-header";
+import { SiteFooter } from "@/components/site-footer";
 import { site } from "@/data/site";
 import "./globals.css";
+
+const serif = Source_Serif_4({
+  subsets: ["latin"],
+  style: ["normal", "italic"],
+  weight: ["400", "500", "600"],
+  variable: "--font-source-serif",
+  display: "swap",
+});
+
+const mono = IBM_Plex_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--font-plex-mono",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL(`https://${site.domain}`),
   title: {
-    default: `${site.shortName} · ${site.role}`,
+    default: `${site.shortName} · RL environments, evals & post-training`,
     template: `%s · ${site.shortName}`,
   },
   description: site.tagline,
   openGraph: {
-    title: `${site.shortName} · ${site.role}`,
+    title: `${site.shortName} · RL environments, evals & post-training`,
     description: site.tagline,
     url: `https://${site.domain}`,
     siteName: site.shortName,
@@ -29,7 +37,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: `${site.shortName} · ${site.role}`,
+    title: `${site.shortName} · RL environments, evals & post-training`,
     description: site.tagline,
     creator: "@premxai",
   },
@@ -41,42 +49,27 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  // Lock max zoom so the descent canvas / mountains never get pinch-scaled
-  // into a misaligned state. Users can still zoom up to 5×.
-  maximumScale: 5,
-  viewportFit: "cover",
-  themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#0a0a0a" },
-    { media: "(prefers-color-scheme: light)", color: "#fafafa" },
-  ],
+  themeColor: "#faf8f2",
 };
 
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html
-      lang="en"
-      className={`${GeistSans.variable} ${GeistMono.variable}`}
-      suppressHydrationWarning
-    >
-      <body className="min-h-screen flex flex-col pb-12 overflow-x-clip">
-        <ThemeProvider>
-          <PageBackground />
-          <HomeOnly>
-            <GradientDescentBackground />
-            <DescentAnnotations />
-          </HomeOnly>
-          <div className="relative z-10 flex flex-col flex-1">
-            <Nav />
-            <main className="flex-1">{children}</main>
-            <Footer />
-          </div>
-          <HomeOnly>
-            <SkillsMarquee />
-          </HomeOnly>
-          <Analytics />
-        </ThemeProvider>
+    <html lang="en" className={`${serif.variable} ${mono.variable}`} data-theme="light">
+      <body className="min-h-screen flex flex-col overflow-x-clip bg-paper text-ink">
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-md focus:bg-forest focus:px-4 focus:py-2 focus:text-card"
+        >
+          Skip to content
+        </a>
+        <SiteHeader />
+        <main id="main" className="flex-1">
+          {children}
+        </main>
+        <SiteFooter />
+        <Analytics />
       </body>
     </html>
   );

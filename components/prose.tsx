@@ -10,9 +10,9 @@ export function Prose({
   return (
     <div
       className={cn(
-        "container-prose py-12 space-y-6 text-[color:var(--color-fg)]/90 leading-relaxed",
-        "[&_h2]:text-2xl [&_h2]:font-medium [&_h2]:tracking-tight [&_h2]:mt-12 [&_h2]:mb-2 [&_h2]:text-[color:var(--color-fg)]",
-        "[&_h3]:text-lg [&_h3]:font-medium [&_h3]:mt-8 [&_h3]:mb-1 [&_h3]:text-[color:var(--color-fg)]",
+        "container-prose py-12 space-y-6 text-ink t-body",
+        "[&_h2]:text-[26px] [&_h2]:leading-[34px] [&_h2]:font-medium [&_h2]:tracking-[-0.015em] [&_h2]:mt-14 [&_h2]:mb-2 [&_h2]:text-[color:var(--color-fg)]",
+        "[&_h3]:text-[20px] [&_h3]:leading-[28px] [&_h3]:font-medium [&_h3]:mt-8 [&_h3]:mb-1 [&_h3]:text-[color:var(--color-fg)]",
         "[&_p]:text-pretty",
         "[&_a]:text-[color:var(--color-accent)] [&_a]:underline [&_a]:underline-offset-4 [&_a]:decoration-[color:var(--color-accent)]/40 hover:[&_a]:decoration-[color:var(--color-accent)]",
         "[&_code]:font-mono [&_code]:text-sm [&_code]:bg-[color:var(--color-bg-elev)] [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:rounded [&_code]:border [&_code]:border-[color:var(--color-border)]",

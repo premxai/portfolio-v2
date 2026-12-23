@@ -25,7 +25,7 @@ export default function PaperPage() {
         <div className="flex flex-col gap-6 pt-10 pb-7 md:flex-row md:items-end md:justify-between md:pt-14">
           <div className="flex max-w-[820px] flex-col gap-4">
             <Breadcrumb items={[{ label: "Writing", href: "/writing" }, { label: "Research paper" }, { label: "cs.CV" }]} />
-            <h1 className="t-h1 font-medium tracking-[-0.025em] text-balance">
+            <h1 className="t-h1 font-normal tracking-[-0.03em] text-balance">
               {p.title}
             </h1>
             <p className="text-[18px] leading-[28px] text-muted">{p.authors.join("  ·  ")}</p>
@@ -85,7 +85,7 @@ export default function PaperPage() {
               <p className="t-body">
                 Each module is measured on accuracy, FLOPs, parameter count and GPU latency, so the trade-off is visible
                 rather than assumed. The full abstract is on{" "}
-                <ExtLink href={p.arxiv} className="link-forest">
+                <ExtLink href={p.arxiv} className="link-cobalt">
                   arXiv
                 </ExtLink>
                 .
@@ -108,7 +108,7 @@ export default function PaperPage() {
                   },
                   {
                     type: "callout",
-                    tone: "forest",
+                    tone: "cobalt",
                     label: "Key result",
                     text: "LCA reaches 94.68% (ResNet-18) and 93.10% (MobileNetV2) top-1 on CIFAR-10, and matches ECA in parameter efficiency.",
                   },
@@ -120,12 +120,12 @@ export default function PaperPage() {
               <h2 className="t-h2 font-medium tracking-[-0.015em]">Citation</h2>
               <p className="t-body">
                 Please cite the arXiv preprint. The DOI is{" "}
-                <ExtLink href={p.doiHref} className="link-forest">
+                <ExtLink href={p.doiHref} className="link-cobalt">
                   {p.doi}
                 </ExtLink>
                 .
               </p>
-              <div className="overflow-hidden rounded-lg border border-rule bg-card">
+              <div className="overflow-hidden border border-rule-strong bg-card">
                 <div className="flex items-center justify-between border-b border-rule bg-surface px-4 py-2.5">
                   <span className="font-mono text-[11px] text-muted">BibTeX · arXiv {p.arxivId}</span>
                   <CopyButton text={p.bibtex} />

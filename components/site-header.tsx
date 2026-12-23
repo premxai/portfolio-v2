@@ -75,15 +75,15 @@ export function SiteHeader() {
   const labActive = isActive(pathname, "/lab");
 
   return (
-    <header className="relative z-40 bg-paper">
+    <header className="relative z-40 border-b border-rule bg-paper font-display">
       <div className="container-page">
-        <div className="flex h-[60px] md:h-16 items-center justify-between border-b border-rule">
+        <div className="flex h-[60px] md:h-16 items-center justify-between">
           <Link
             href="/"
-            className="font-serif text-[23px] md:text-[24px] font-semibold tracking-[-0.03em] leading-none text-ink"
+            className="text-[23px] md:text-[24px] tracking-[-0.02em] leading-none text-ink"
             aria-label="premxai, home"
           >
-            premxai<span className="text-forest">.</span>
+            premxai<span className="text-cobalt">.</span>
           </Link>
 
           {/* Desktop navigation */}
@@ -97,7 +97,7 @@ export function SiteHeader() {
                 onClick={() => setLabOpen((v) => !v)}
                 className={cn(
                   "inline-flex items-center gap-1 text-[15px] leading-5 underline-offset-[6px] link-quiet",
-                  labActive ? "text-forest underline decoration-1" : "text-ink",
+                  labActive ? "text-cobalt underline decoration-1" : "text-ink",
                 )}
               >
                 Lab
@@ -109,11 +109,11 @@ export function SiteHeader() {
               {labOpen && (
                 <div
                   id="lab-menu"
-                  className="absolute left-1/2 top-[calc(100%+18px)] w-[340px] -translate-x-1/2 rounded-xl border border-rule-strong bg-card p-2 shadow-[0_12px_32px_-18px_rgba(23,28,25,0.35)]"
+                  className="absolute left-1/2 top-[calc(100%+18px)] w-[340px] -translate-x-1/2 border border-cobalt bg-card p-2 shadow-[0_12px_32px_-18px_rgba(31,40,60,0.4)]"
                 >
                   <Link
                     href="/lab"
-                    className="flex flex-col gap-0.5 rounded-lg px-4 py-3 hover:bg-surface"
+                    className="flex flex-col gap-0.5 px-4 py-3 hover:bg-surface"
                     aria-current={pathname === "/lab" ? "page" : undefined}
                   >
                     <span className="text-[16px] text-ink">Lab overview</span>
@@ -124,7 +124,7 @@ export function SiteHeader() {
                     <Link
                       key={s.href}
                       href={s.href}
-                      className="flex flex-col gap-0.5 rounded-lg px-4 py-3 hover:bg-surface"
+                      className="flex flex-col gap-0.5 px-4 py-3 hover:bg-surface"
                       aria-current={isActive(pathname, s.href) ? "page" : undefined}
                     >
                       <span className="text-[16px] text-ink">{s.title}</span>
@@ -143,7 +143,7 @@ export function SiteHeader() {
                   aria-current={active ? "page" : undefined}
                   className={cn(
                     "text-[15px] leading-5 underline-offset-[6px] link-quiet",
-                    active ? "text-forest underline decoration-1" : "text-ink",
+                    active ? "text-cobalt underline decoration-1" : "text-ink",
                   )}
                 >
                   {item.label}
@@ -172,10 +172,10 @@ export function SiteHeader() {
             ref={menuButton}
             type="button"
             className={cn(
-              "md:hidden inline-flex h-10 items-center gap-2 rounded-full pl-3.5 pr-3 text-[15px]",
+              "md:hidden inline-flex h-10 items-center gap-2 pl-3.5 pr-3 text-[15px]",
               mobileOpen
-                ? "bg-ink text-card"
-                : "border border-rule-strong text-ink",
+                ? "bg-cobalt text-card"
+                : "border border-cobalt text-cobalt",
             )}
             aria-expanded={mobileOpen}
             aria-controls="mobile-menu"
@@ -197,13 +197,13 @@ export function SiteHeader() {
               <Link
                 href="/lab"
                 className={cn(
-                  "text-[34px] font-medium tracking-[-0.02em] leading-10",
-                  labActive ? "text-forest" : "text-ink",
+                  "text-[34px] tracking-[-0.02em] leading-10",
+                  labActive ? "text-cobalt" : "text-ink",
                 )}
               >
                 Lab
               </Link>
-              <div className="mt-3 flex flex-col gap-2.5 border-l border-forest pl-4">
+              <div className="mt-3 flex flex-col gap-2.5 border-l border-cobalt pl-4">
                 {labSections.map((s) => (
                   <Link key={s.href} href={s.href} className="text-[18px] leading-6 text-ink">
                     {s.title}
@@ -216,8 +216,8 @@ export function SiteHeader() {
                 key={item.href}
                 href={item.href}
                 className={cn(
-                  "border-b border-rule py-[18px] text-[34px] font-medium tracking-[-0.02em] leading-10",
-                  isActive(pathname, item.href) ? "text-forest" : "text-ink",
+                  "border-b border-rule py-[18px] text-[34px] tracking-[-0.02em] leading-10",
+                  isActive(pathname, item.href) ? "text-cobalt" : "text-ink",
                 )}
               >
                 {item.label}

@@ -27,7 +27,7 @@ export function LatestFromLab({ count = 4 }: { count?: number }) {
         <h2 id="latest-title" className="t-h3 font-medium tracking-[-0.01em] text-ink">
           Latest from the Lab
         </h2>
-        <Link href="/lab" className="link-forest text-[14px]">
+        <Link href="/lab" className="link-cobalt text-[14px]">
           Full log →
         </Link>
       </div>
@@ -40,12 +40,12 @@ export function LatestFromLab({ count = 4 }: { count?: number }) {
             >
               <span className="font-mono text-[12px] text-muted">{a.dateLabel}</span>
               <span className="text-[14px] text-ink">
-                <span aria-hidden className="mr-2 text-[9px] text-forest">
+                <span aria-hidden className="mr-2 text-[9px] text-cobalt">
                   {kindMark[a.kind]}
                 </span>
                 {a.log.kindLabel}
               </span>
-              <span className="text-[17px] leading-6 text-ink group-hover:text-forest">{a.log.title}</span>
+              <span className="text-[17px] leading-6 text-ink group-hover:text-cobalt">{a.log.title}</span>
               <span
                 className={cn(
                   "font-mono text-[13px] leading-5",

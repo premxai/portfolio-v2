@@ -21,7 +21,7 @@ export type Article = {
   /** Card eyebrow, e.g. "ML fundamentals · Apr 2025". */
   eyebrow: string;
   /** Right-hand card tag, e.g. "12 min" or "On GitHub". */
-  tag: { label: string; tone: "forest" | "muted" };
+  tag: { label: string; tone: "cobalt" | "muted" };
   cta: string;
 };
 
@@ -37,7 +37,7 @@ export const articles: Article[] = [
     featured: true,
     cover: "/images/writing/transformer.webp",
     eyebrow: "ML fundamentals · Apr 2025",
-    tag: { label: "● 12 min", tone: "forest" },
+    tag: { label: "● 12 min", tone: "cobalt" },
     cta: "Read post →",
   },
   {

@@ -40,7 +40,7 @@ export function ArtifactCard({ artifact, priority }: { artifact: Artifact; prior
       </div>
       <h2 id={titleId} className="mt-2.5 text-[22px] leading-7 font-medium tracking-[-0.015em] text-ink">
         {href ? (
-          <ExtLink href={href} className="hover:text-forest transition-colors">
+          <ExtLink href={href} className="hover:text-cobalt transition-colors">
             {artifact.title}
           </ExtLink>
         ) : (
@@ -60,7 +60,7 @@ export function ArtifactCard({ artifact, priority }: { artifact: Artifact; prior
       </dl>
       <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2 text-[15px]">
         {href ? (
-          <ExtLink href={href} className="link-forest">
+          <ExtLink href={href} className="link-cobalt">
             {artifact.readLabel} →
           </ExtLink>
         ) : (
@@ -93,7 +93,7 @@ export function ArtifactGrid({ items }: { items: Artifact[] }) {
 export function OpenSlotCard() {
   return (
     <article aria-labelledby="open-slot-title" className="flex flex-col">
-      <div className="grid aspect-[2/1] w-full place-items-center rounded-xl border border-dashed border-rule-strong bg-surface">
+      <div className="grid aspect-[2/1] w-full place-items-center border border-dashed border-rule-strong bg-surface">
         <div className="flex flex-col items-center gap-3 text-muted">
           <span aria-hidden className="text-[34px] font-light leading-none">+</span>
           <span className="eyebrow">Next run lands here</span>
@@ -122,7 +122,7 @@ export function OpenSlotCard() {
           </div>
         ))}
       </dl>
-      <Link href="/about#how-i-work" className="mt-4 self-start text-[15px] link-forest">
+      <Link href="/about#how-i-work" className="mt-4 self-start text-[15px] link-cobalt">
         How I work →
       </Link>
     </article>

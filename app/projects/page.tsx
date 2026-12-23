@@ -56,10 +56,10 @@ export default function ProjectsPage() {
                     href={href}
                     className="group grid grid-cols-[48px_1fr_auto] items-center gap-x-5 gap-y-1 border-b border-rule py-4 md:grid-cols-[48px_220px_1fr_220px_24px] md:gap-x-6"
                   >
-                    <span className="relative size-12 overflow-hidden rounded-md bg-forest-deep">
+                    <span className="relative size-12 overflow-hidden border border-rule-strong bg-paper">
                       <Image src={g.thumb} alt="" fill sizes="48px" className="object-cover" />
                     </span>
-                    <span className="text-[18px] leading-6 text-ink group-hover:text-forest">{g.title}</span>
+                    <span className="text-[18px] leading-6 text-ink group-hover:text-cobalt">{g.title}</span>
                     <span className="col-start-2 col-span-2 text-[15px] leading-[22px] text-muted md:col-start-auto md:col-span-1">
                       {g.description}
                     </span>
@@ -95,7 +95,7 @@ function AlbumCard({ project: p, priority }: { project: Project; priority?: bool
       )}
       <div className="mt-3 flex items-center justify-between gap-3 font-mono text-[11px] text-muted">
         <span>
-          <span aria-hidden className={cn("mr-1.5", p.badge?.mark === "○" ? "text-muted" : "text-forest")}>
+          <span aria-hidden className={cn("mr-1.5", p.badge?.mark === "○" ? "text-muted" : "text-cobalt")}>
             {p.badge?.mark}
           </span>
           {p.badge?.label}
@@ -104,7 +104,7 @@ function AlbumCard({ project: p, priority }: { project: Project; priority?: bool
       </div>
       <h3 id={titleId} className="mt-2 t-h3 font-medium tracking-[-0.015em]">
         {primary ? (
-          <ExtLink href={primary} className="hover:text-forest transition-colors">
+          <ExtLink href={primary} className="hover:text-cobalt transition-colors">
             {p.title}
           </ExtLink>
         ) : (
@@ -112,16 +112,16 @@ function AlbumCard({ project: p, priority }: { project: Project; priority?: bool
         )}
       </h3>
       <p className="mt-2 text-[16px] leading-[25px] text-ink text-pretty">{p.cardTagline ?? p.tagline}</p>
-      {proof && <p className="mt-3 font-mono text-[12px] leading-[18px] text-forest">{proof}</p>}
+      {proof && <p className="mt-3 font-mono text-[12px] leading-[18px] text-cobalt">{proof}</p>}
       <p className="mt-2 text-[13px] leading-5 text-muted">{p.stack.join(" · ")}</p>
       <div className="mt-4 flex flex-wrap gap-x-5 gap-y-1 text-[14px]">
         {caseHref && (
-          <ExtLink href={caseHref} className="link-forest">
+          <ExtLink href={caseHref} className="link-cobalt">
             Case study →
           </ExtLink>
         )}
         {p.demo && (
-          <ExtLink href={p.demo} className={caseHref ? "link-quiet" : "link-forest"}>
+          <ExtLink href={p.demo} className={caseHref ? "link-quiet" : "link-cobalt"}>
             Live ↗
           </ExtLink>
         )}
@@ -131,7 +131,7 @@ function AlbumCard({ project: p, priority }: { project: Project; priority?: bool
           </ExtLink>
         ))}
         {p.repo && (
-          <ExtLink href={p.repo} className={!caseHref && !p.demo ? "link-forest" : "link-quiet"}>
+          <ExtLink href={p.repo} className={!caseHref && !p.demo ? "link-cobalt" : "link-quiet"}>
             GitHub ↗
           </ExtLink>
         )}
@@ -142,7 +142,7 @@ function AlbumCard({ project: p, priority }: { project: Project; priority?: bool
 
 function Cover({ src, priority }: { src: string; priority?: boolean }) {
   return (
-    <div className="print aspect-[16/9] w-full rounded-lg">
+    <div className="print aspect-[16/9] w-full">
       <Image
         src={src}
         alt=""

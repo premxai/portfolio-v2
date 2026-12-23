@@ -43,13 +43,13 @@ export function ArtifactDetail({ artifact, crumb }: { artifact: Artifact; crumb:
                 {f.links ? (
                   <span className="flex flex-wrap gap-x-4 gap-y-1">
                     {f.links.map((l) => (
-                      <ExtLink key={l.label} href={l.href} className="link-forest">
+                      <ExtLink key={l.label} href={l.href} className="link-cobalt">
                         {l.label}
                       </ExtLink>
                     ))}
                   </span>
                 ) : f.href ? (
-                  <ExtLink href={f.href} className="link-forest">
+                  <ExtLink href={f.href} className="link-cobalt">
                     {f.value}
                   </ExtLink>
                 ) : (

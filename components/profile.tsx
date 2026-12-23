@@ -32,11 +32,11 @@ export function ExperienceTable({ headingLevel = 2 }: { headingLevel?: 2 | 3 }) 
                 {e.start} – {e.end}
               </td>
               <td className="py-5 text-[14px] leading-6 text-ink max-md:py-0">
-                <span aria-hidden className="mr-2 text-[9px] text-forest">●</span>
+                <span aria-hidden className="mr-2 text-[9px] text-cobalt">●</span>
                 {e.location}
               </td>
               <td className="py-5 pr-8 max-md:py-1 max-md:pr-0">
-                <Link href={`/experience/${e.slug}`} className="text-[18px] leading-6 text-ink group-hover:text-forest">
+                <Link href={`/experience/${e.slug}`} className="text-[18px] leading-6 text-ink group-hover:text-cobalt">
                   {e.role} · {e.company}
                 </Link>
                 <p className="mt-1 max-w-[560px] text-[15px] leading-[22px] text-muted">{e.summary}</p>
@@ -59,7 +59,7 @@ export function ExperienceBrief() {
     <section aria-labelledby="path-title">
       <div className="flex items-end justify-between gap-4 border-b border-ink pb-3">
         <h2 id="path-title" className="eyebrow">Experience</h2>
-        <Link href="/resume#experience" className="link-forest text-[14px]">
+        <Link href="/resume#experience" className="link-cobalt text-[14px]">
           Full résumé →
         </Link>
       </div>
@@ -73,7 +73,7 @@ export function ExperienceBrief() {
               <span className="font-mono text-[12px] text-muted">
                 {e.start} – {e.end}
               </span>
-              <span className="text-[17px] leading-6 text-ink group-hover:text-forest">
+              <span className="text-[17px] leading-6 text-ink group-hover:text-cobalt">
                 {e.role} <span className="text-muted">· {e.company}</span>
               </span>
               <span className="text-[14px] text-muted max-sm:hidden">{e.location}</span>
@@ -107,7 +107,7 @@ export function Credentials() {
         <dl className="mt-4 flex flex-col gap-4">
           <div>
             <dt className="text-[18px] leading-6">
-              <Link href={`/writing/${lcaPaper.slug}`} className="text-ink hover:text-forest">
+              <Link href={`/writing/${lcaPaper.slug}`} className="text-ink hover:text-cobalt">
                 {lcaPaper.title}
               </Link>
             </dt>
@@ -117,7 +117,7 @@ export function Credentials() {
             <div key={c.title}>
               <dt className="text-[18px] leading-6">
                 {c.href ? (
-                  <ExtLink href={c.href} className="text-ink hover:text-forest">
+                  <ExtLink href={c.href} className="text-ink hover:text-cobalt">
                     {c.title}
                   </ExtLink>
                 ) : (

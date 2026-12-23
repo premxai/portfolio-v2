@@ -15,7 +15,7 @@ export default function TransformerFromScratchPage() {
       <header className="container-page">
         <div className="mx-auto flex max-w-[880px] flex-col gap-5 pt-12 md:pt-14">
           <Breadcrumb items={[{ label: "Writing", href: "/writing" }, { label: "ML fundamentals" }]} />
-          <h1 className="t-h1 font-medium tracking-[-0.025em] text-balance">
+          <h1 className="t-h1 font-normal tracking-[-0.03em] text-balance">
             Transformer from Scratch
           </h1>
           <p className="t-lede text-muted text-pretty">
@@ -33,7 +33,7 @@ export default function TransformerFromScratchPage() {
                   href="https://github.com/premxai/transformer-from-scratch"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="link-forest"
+                  className="link-cobalt"
                 >
                   GitHub ↗
                 </a>

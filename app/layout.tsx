@@ -1,10 +1,18 @@
 import type { Metadata, Viewport } from "next";
-import { IBM_Plex_Mono, Source_Serif_4 } from "next/font/google";
+import { IBM_Plex_Mono, Rosarivo, Source_Serif_4 } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { site } from "@/data/site";
 import "./globals.css";
+
+const display = Rosarivo({
+  subsets: ["latin"],
+  style: ["normal", "italic"],
+  weight: "400",
+  variable: "--font-rosarivo",
+  display: "swap",
+});
 
 const serif = Source_Serif_4({
   subsets: ["latin"],
@@ -49,18 +57,18 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#faf8f2",
+  themeColor: "#f4f1e7",
 };
 
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${serif.variable} ${mono.variable}`} data-theme="light">
+    <html lang="en" className={`${display.variable} ${serif.variable} ${mono.variable}`} data-theme="light">
       <body className="min-h-screen flex flex-col overflow-x-clip bg-paper text-ink">
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-md focus:bg-forest focus:px-4 focus:py-2 focus:text-card"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:bg-cobalt focus:px-4 focus:py-2 focus:text-card"
         >
           Skip to content
         </a>

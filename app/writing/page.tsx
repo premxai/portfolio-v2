@@ -49,10 +49,10 @@ export default function WritingPage() {
             <div className="flex flex-col">
               <div className="flex items-center justify-between gap-4">
                 <p className="eyebrow">Preprint · cs.CV · Jan 2026</p>
-                <span className="font-mono text-[11px] text-forest">● arXiv {p.arxivId}</span>
+                <span className="font-mono text-[11px] text-cobalt">● arXiv {p.arxivId}</span>
               </div>
               <h3 id="lca-title" className="mt-4 t-feature font-medium tracking-[-0.02em] text-balance">
-                <Link href={`/writing/${p.slug}`} className="hover:text-forest transition-colors">
+                <Link href={`/writing/${p.slug}`} className="hover:text-cobalt transition-colors">
                   {p.title}
                 </Link>
               </h3>
@@ -108,17 +108,17 @@ export default function WritingPage() {
                   </ExtLink>
                   <div className="mt-4 flex items-center justify-between gap-3">
                     <p className="eyebrow">{a.eyebrow}</p>
-                    <span className={`font-mono text-[11px] ${a.tag.tone === "forest" ? "text-forest" : "text-muted"}`}>
+                    <span className={`font-mono text-[11px] ${a.tag.tone === "cobalt" ? "text-cobalt" : "text-muted"}`}>
                       {a.tag.label}
                     </span>
                   </div>
                   <h3 id={`post-${a.slug}`} className="mt-3 t-h4 font-medium tracking-[-0.015em] text-balance">
-                    <ExtLink href={href} className="hover:text-forest transition-colors">
+                    <ExtLink href={href} className="hover:text-cobalt transition-colors">
                       {a.title}
                     </ExtLink>
                   </h3>
                   <p className="mt-3 text-[16px] leading-[25px] text-muted text-pretty">{a.tagline}</p>
-                  <ExtLink href={href} className="mt-4 self-start text-[15px] link-forest">
+                  <ExtLink href={href} className="mt-4 self-start text-[15px] link-cobalt">
                     {a.cta}
                   </ExtLink>
                 </article>

@@ -51,13 +51,13 @@ export function Toc({ items }: { items: { id: string; title: string }[] }) {
               aria-current={isActive ? "location" : undefined}
               className={cn(
                 "relative border-b border-rule py-3 text-[16px] leading-5 transition-colors link-quiet",
-                isActive ? "text-forest" : "text-muted hover:text-ink",
+                isActive ? "text-cobalt" : "text-muted hover:text-ink",
               )}
             >
               <span
                 aria-hidden
                 className={cn(
-                  "absolute top-1/2 -left-4 size-1.5 -translate-y-1/2 rounded-full bg-forest transition-opacity",
+                  "absolute top-1/2 -left-4 size-1.5 -translate-y-1/2 rounded-full bg-cobalt transition-opacity",
                   isActive ? "opacity-100" : "opacity-0",
                 )}
               />

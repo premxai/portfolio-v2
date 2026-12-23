@@ -40,11 +40,11 @@ Honesty rules for content: no invented numbers. Unverified results use the amber
 
 ### Styling system (Tailwind v4, CSS-first)
 
-[app/globals.css](app/globals.css) is the single source of design truth: warm paper, forest green, Source Serif 4 and IBM Plex Mono, light only. Named tokens are exposed to Tailwind as `bg-paper`, `bg-surface`, `bg-card`, `border-rule`, `border-rule-strong`, `text-muted`, `text-ink`, `text-forest`, `bg-forest-deep`, `bg-forest-soft`, `text-amber`, `border-amber-line`. The older names (`--color-fg`, `--color-accent`, ...) still map onto the palette so the long-form case studies keep working.
+[app/globals.css](app/globals.css) is the single source of design truth: a lab notebook in cobalt ink on cream paper, light only, with square corners. Rosarivo (`font-display`, one weight, so never bold it) sets headings, ledes, nav and buttons; Source Serif 4 sets reading text; IBM Plex Mono sets labels. Named tokens are exposed to Tailwind as `bg-paper`, `bg-surface`, `bg-card`, `border-rule`, `border-rule-strong`, `text-muted`, `text-ink`, `text-cobalt`, `bg-cobalt-deep`, `bg-cobalt-soft`, `text-amber`, `border-amber-line`. The older names (`--color-fg`, `--color-accent`, ...) still map onto the palette so the long-form case studies keep working.
 
-Amber is reserved for unverified or in-progress states. Don't introduce raw hex values in components; add a token first.
+Amber is reserved for unverified or in-progress states. The yellow `--marker` is only for the hand-drawn `circled` phrase, once per page at most. `graph-paper` is for the home page only; keep it off long reading text. Don't introduce raw hex values in components; add a token first.
 
-Shared utilities: `container-page`, `container-prose`, `section-label`, `eyebrow`, `link-forest`, `link-quiet`, `btn-primary`, `btn-outline`, `btn-quiet`, `print` (the stippled cover frame). Class merging uses [lib/cn.ts](lib/cn.ts).
+Shared utilities: `container-page`, `container-prose`, `section-label`, `eyebrow`, `link-cobalt`, `link-quiet`, `btn-primary`, `btn-outline`, `btn-quiet`, `print` (the stippled cover frame). Class merging uses [lib/cn.ts](lib/cn.ts).
 
 ### Layout shell
 
@@ -58,10 +58,10 @@ Shared building blocks: `components/ui.tsx` (Breadcrumb, PageHeading, ExtLink, R
 
 ### Public assets
 
-`public/images/` holds the stippled covers (`lab/`, `albums/`, `thumbs/`, `writing/`, `about/`, plus `hero-stack.webp` and the three section covers). `public/projects/` holds case-study media. `public/resume.pdf` backs the Download button on `/resume`.
+`public/images/` holds the stippled covers, all two-tone (ink `#2f4d98` on paper `#f4f1e7`; recolor new art to that ramp) (`lab/`, `albums/`, `thumbs/`, `writing/`, `about/`, plus `hero/` layers, `headline-print` and the three `cover-*` section covers at 1400×532, the card's crop). `public/projects/` holds case-study media. `public/resume.pdf` backs the Download button on `/resume`.
 
 ## Conventions
 
 - Framer Motion is in deps but used sparingly. Prefer CSS transitions and the existing hover patterns (single underline / accent color shift) over new animation primitives.
-- Mono font for metadata, dates, labels, and small UI text; serif for body and titles.
+- Mono font for metadata, dates, labels, and small UI text; Source Serif 4 for body; Rosarivo for titles.
 - All external links use `target="_blank" rel="noopener noreferrer"`.

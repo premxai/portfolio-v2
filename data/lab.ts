@@ -9,7 +9,7 @@
  */
 
 export type Kind = "environment" | "run" | "evaluation";
-export type Tone = "forest" | "amber" | "muted";
+export type Tone = "cobalt" | "amber" | "muted";
 
 export type Fact = { label: string; value: string; tone?: Tone };
 export type LinkItem = { label: string; href: string };
@@ -23,7 +23,7 @@ export type Block =
       rows: { cells: string[]; highlight?: boolean }[];
       caption?: string;
     }
-  | { type: "callout"; label: string; text: string; tone: "amber" | "forest" }
+  | { type: "callout"; label: string; text: string; tone: "amber" | "cobalt" }
   | {
       type: "bars";
       label: string;
@@ -102,7 +102,7 @@ export const environments: Artifact[] = [
     slug: "59-4",
     title: "59.4: Texas grid winter storms",
     meta: "Power-grid control · v1 · Oct 2026",
-    status: { label: "● Available", tone: "forest" },
+    status: { label: "● Available", tone: "cobalt" },
     summary:
       "A locked simulator of the February 2021 grid emergency. An operator model runs hour-by-hour through winter storms. Pass means frequency never crosses the 59.4 Hz line on 2 of 3 seeds.",
     facts: [
@@ -228,7 +228,7 @@ export const environments: Artifact[] = [
     slug: "autofab",
     title: "AutoFab: verified chip orders",
     meta: "Digital logic · v8 · Oct 2026",
-    status: { label: "● Available", tone: "forest" },
+    status: { label: "● Available", tone: "cobalt" },
     summary:
       "Agents turn plain-English orders into small logic chips. A code inspector, not a model, flattens each design and tests every possible input against hidden fab rules.",
     facts: [
@@ -303,7 +303,7 @@ export const environments: Artifact[] = [
     slug: "echotown",
     title: "Echotown: emergent emotion",
     meta: "Multi-agent social sim · Apr 2026",
-    status: { label: "● Available", tone: "forest" },
+    status: { label: "● Available", tone: "cobalt" },
     summary:
       "A generative-agent town where a 72-feature LSTM predicts emotional state from experience alone, with no hard-coded rules. Built for controlled scenarios and ablations.",
     facts: [
@@ -368,7 +368,7 @@ export const runs: Artifact[] = [
     slug: "harness-learning",
     title: "Same weights, a better operator",
     meta: "Harness learning · Qwen3-30B frozen · Oct 2026",
-    status: { label: "● Published", tone: "forest" },
+    status: { label: "● Published", tone: "cobalt" },
     summary:
       "A frozen Qwen3-30B runs the 59.4 grid. Claude coaches it nightly by editing its notebook; each edit is A/B-tested on failed storms, passing storms and calm days, and kept only if nothing gets worse.",
     facts: [
@@ -619,7 +619,7 @@ export const evaluations: Artifact[] = [
     slug: "autofab",
     title: "AutoFab 40-chip exam",
     meta: "Code verifier · Oct 2026",
-    status: { label: "● Frozen", tone: "forest" },
+    status: { label: "● Frozen", tone: "cobalt" },
     summary:
       "A frozen held-out exam for self-improving chip-design agents. A code verifier checks every input, so nothing gets graded by another model.",
     facts: [
@@ -747,7 +747,7 @@ export const evaluations: Artifact[] = [
     slug: "unseen-storms",
     title: "Unseen-storm suite (59.4)",
     meta: "Physics sim · Oct 2026",
-    status: { label: "● Frozen", tone: "forest" },
+    status: { label: "● Frozen", tone: "cobalt" },
     summary:
       "8 held-out winter storms × 3 randomized seeds, scored only and never used for learning. Pass = the grid holds 59.4 Hz on 2 of 3 seeds.",
     facts: [
@@ -838,7 +838,7 @@ export const evaluations: Artifact[] = [
     slug: "packai",
     title: "PackAI failed-task benchmark",
     meta: "Task replay · 2026",
-    status: { label: "● Available", tone: "forest" },
+    status: { label: "● Available", tone: "cobalt" },
     summary:
       "Coding-agent tasks that had already failed, re-run through DAG-planned parallel orchestration of three coding agents and graded on completion.",
     facts: [
@@ -893,7 +893,7 @@ export const evaluations: Artifact[] = [
     slug: "emotion-engine",
     title: "Emotion Engine vs. human baselines",
     meta: "Statistical · Apr 2026",
-    status: { label: "● Published", tone: "forest" },
+    status: { label: "● Published", tone: "cobalt" },
     summary:
       "Ablations and statistical comparison of a 72-feature LSTM in a generative-agent town against Gallup 2024 human emotion baselines.",
     facts: [
@@ -923,7 +923,7 @@ export const evaluations: Artifact[] = [
     slug: "agloe",
     title: "Agloe provenance traps",
     meta: "Planted traps · 2026",
-    status: { label: "● Available", tone: "forest" },
+    status: { label: "● Available", tone: "cobalt" },
     summary:
       "Planted “trap streets” measure whether a mistake copied between agents in a swarm can be traced back to the exact copy it came from.",
     facts: [

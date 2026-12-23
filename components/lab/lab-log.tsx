@@ -71,12 +71,12 @@ export function LabLog({ items }: { items: Artifact[] }) {
               >
                 <td className="py-5 font-mono text-[12px] leading-5 text-muted max-md:py-0">{a.dateLabel}</td>
                 <td className="py-5 text-[14px] leading-5 text-ink max-md:py-0">
-                  <span aria-hidden className="mr-2 text-[9px] text-forest">{kindMark[a.kind]}</span>
+                  <span aria-hidden className="mr-2 text-[9px] text-cobalt">{kindMark[a.kind]}</span>
                   {a.log.kindLabel}
                 </td>
                 <td className="py-5 pr-8 max-md:py-1 max-md:pr-0">
                   {href ? (
-                    <ExtLink href={href} className="text-[18px] leading-6 text-ink group-hover:text-forest">
+                    <ExtLink href={href} className="text-[18px] leading-6 text-ink group-hover:text-cobalt">
                       {a.log.title}
                     </ExtLink>
                   ) : (

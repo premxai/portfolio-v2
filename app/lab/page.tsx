@@ -22,7 +22,7 @@ export default function LabPage() {
       />
       <div className="container-page">
         <div className="pb-16">
-          <SectionCards priority />
+          <SectionCards />
         </div>
         <div className="pb-20">
           <LabLog items={labLog} />

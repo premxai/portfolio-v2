@@ -4,7 +4,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { BarChart3, Box, BrainCircuit, type LucideIcon } from "lucide-react";
 import { labSections } from "@/data/lab";
 
 /**
@@ -21,7 +20,6 @@ type LayerId = "build" | "train" | "evaluate";
 type Layer = {
   id: LayerId;
   label: string;
-  Icon: LucideIcon;
   href: string;
   description: string;
   src: string;
@@ -36,40 +34,37 @@ const LAYERS: Layer[] = [
   {
     id: "build",
     label: "Build",
-    Icon: Box,
     href: envSection.href,
     description: envSection.description,
     src: "/images/hero/layer-build.webp",
     pill: "left-[6%] bottom-[13%]",
     hit: "144,818 260,725 335,725 495,650 690,715 842,818 842,846 495,1012 144,846",
-    edge: "150,862 495,1030 834,864",
+    edge: "151,842 495,1012 836,844",
   },
   {
     id: "train",
     label: "Train",
-    Icon: BrainCircuit,
     href: postSection.href,
     description: postSection.description,
     src: "/images/hero/layer-train.webp",
     pill: "right-[-2%] top-[41%]",
     hit: "146,525 320,450 405,395 495,425 575,395 680,450 842,525 842,548 495,714 146,548",
-    edge: "152,567 495,733 836,567",
+    edge: "150,550 495,714 837,550",
   },
   {
     id: "evaluate",
     label: "Evaluate",
-    Icon: BarChart3,
     href: evalSection.href,
     description: evalSection.description,
     src: "/images/hero/layer-evaluate.webp",
     pill: "left-[4%] top-[8%]",
     hit: "146,240 390,125 500,30 610,115 822,240 822,262 495,422 146,262",
-    edge: "152,281 495,440 814,281",
+    edge: "150,263 495,417 813,263",
   },
 ];
 
 const VIEW = "0 0 992 1056";
-const INK = "var(--color-forest-deep)";
+const INK = "var(--color-cobalt)";
 const PAPER = "var(--color-paper)";
 
 /** Cube top faces on the Build plane, in the order their episodes fire. */
@@ -154,10 +149,10 @@ export function HeroStack() {
             ry="437"
             fill="none"
             stroke={INK}
-            strokeWidth="4"
+            strokeWidth="3"
             strokeLinecap="round"
             strokeDasharray="0 13"
-            opacity="0.7"
+            opacity="0.55"
           />
         </svg>
 
@@ -179,7 +174,7 @@ export function HeroStack() {
               <polyline
                 points={layer.edge}
                 fill="none"
-                stroke="var(--color-forest)"
+                stroke="var(--color-cobalt)"
                 strokeWidth="5"
                 strokeLinecap="round"
                 strokeLinejoin="round"
@@ -213,7 +208,7 @@ export function HeroStack() {
         </svg>
       </div>
 
-      {LAYERS.map(({ id, label, Icon, href, description, pill }) => (
+      {LAYERS.map(({ id, label, href, description, pill }) => (
         <Link
           key={id}
           href={href}
@@ -224,12 +219,11 @@ export function HeroStack() {
           onFocus={() => setActive(id)}
           onBlur={() => setActive(null)}
         >
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-rule-strong bg-paper px-3 py-1 text-[13px] text-ink transition-colors group-hover:border-forest group-focus-visible:border-forest">
-            <Icon aria-hidden className="size-3.5 text-forest" strokeWidth={1.7} />
+          <span className="block border border-cobalt bg-card px-3.5 py-2 font-mono text-[11px] leading-4 uppercase tracking-[0.1em] text-cobalt transition-colors group-hover:bg-cobalt group-hover:text-card group-focus-visible:bg-cobalt group-focus-visible:text-card">
             {label}
           </span>
           <span
-            className={`hs-caption pointer-events-none absolute top-full mt-1.5 w-max max-w-[190px] rounded bg-paper/90 px-1.5 py-0.5 font-mono text-[10.5px] leading-snug text-muted ${
+            className={`hs-caption pointer-events-none absolute top-full -mt-px w-max max-w-[200px] border border-cobalt bg-card px-2.5 py-1.5 font-mono text-[10.5px] leading-snug text-ink ${
               id === "train" ? "right-0 text-right" : "left-0"
             }`}
           >
@@ -262,7 +256,7 @@ function Arrows({ flowing }: { flowing: boolean }) {
   return (
     <g>
       {/* connector from the Evaluate plane down into the Train surface */}
-      <line x1="494" y1="420" x2="494" y2="497" stroke={INK} strokeWidth="3.5" className="hs-arrow" pathLength={1} />
+      <line x1="495" y1="414" x2="495" y2="497" stroke={INK} strokeWidth="3.5" className="hs-arrow" pathLength={1} />
       {ARROWS.map(([x, y1, y2], i) => (
         <g key={i}>
           <line x1={x} y1={y1} x2={x} y2={y2 + 10} stroke={INK} strokeWidth="3.5" className="hs-arrow" pathLength={1} />

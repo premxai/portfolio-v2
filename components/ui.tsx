@@ -31,14 +31,12 @@ export function PageHeading({
   lede,
   aside,
   rule = true,
-  size = "lg",
 }: {
   crumbs: { label: string; href?: string }[];
   title: React.ReactNode;
   lede?: React.ReactNode;
   aside?: React.ReactNode;
   rule?: boolean;
-  size?: "lg" | "md";
 }) {
   return (
     <header className="container-page">
@@ -51,12 +49,7 @@ export function PageHeading({
         <div className="flex max-w-[760px] flex-col gap-4">
           <Breadcrumb items={crumbs} />
           <h1
-            className={cn(
-              "font-medium tracking-[-0.025em] text-ink text-balance",
-              size === "lg"
-                ? "t-h1"
-                : "t-h1",
-            )}
+            className="t-h1 font-normal tracking-[-0.03em] text-balance"
           >
             {title}
           </h1>
@@ -73,7 +66,7 @@ export function PageHeading({
 }
 
 export const toneText: Record<Tone, string> = {
-  forest: "text-forest",
+  cobalt: "text-cobalt",
   amber: "text-amber",
   muted: "text-muted",
 };
@@ -140,7 +133,7 @@ export function RowList({
           <ExtLink
             key={r.label + r.title}
             href={r.href}
-            className="group flex items-center gap-5 border-b border-rule py-4 hover:text-forest [&>span:nth-child(2)]:group-hover:text-forest"
+            className="group flex items-center gap-5 border-b border-rule py-4 hover:text-cobalt [&>span:nth-child(2)]:group-hover:text-cobalt"
           >
             {inner}
           </ExtLink>

@@ -1,15 +1,15 @@
 @import "tailwindcss";
 
 /* ---------------------------------------------------------------------------
-   premxai design system, 2027 redesign.
-   A scientific journal crossed with a personal open-source lab: warm paper,
-   forest-green ink, Source Serif 4 + IBM Plex Mono, stippled prints and thin
-   rules. Light only.
+   premxai design system, blue notebook edition.
+   A lab notebook: cobalt ink on cream graph paper, Rosarivo for headings,
+   Source Serif 4 for reading, IBM Plex Mono for labels, stippled prints,
+   square corners and thin rules. Light only.
 
    The older token names (--bg, --fg, --accent, ...) are kept and mapped onto
    the new palette, so long-form case studies written against them pick up the
    new look without per-page edits. New code should prefer the named tokens
-   (paper, ink, forest, rule, ...).
+   (paper, ink, cobalt, rule, ...).
 --------------------------------------------------------------------------- */
 
 @theme {
@@ -21,11 +21,12 @@
   --color-rule-strong: var(--rule-strong);
   --color-muted: var(--muted);
   --color-ink: var(--ink);
-  --color-forest: var(--forest);
-  --color-forest-deep: var(--forest-deep);
-  --color-forest-soft: var(--forest-soft);
+  --color-cobalt: var(--cobalt);
+  --color-cobalt-deep: var(--cobalt-deep);
+  --color-cobalt-soft: var(--cobalt-soft);
   --color-amber: var(--amber);
   --color-amber-line: var(--amber-line);
+  --color-marker: var(--marker);
 
   /* Legacy names, mapped onto the palette */
   --color-bg: var(--bg);
@@ -40,6 +41,7 @@
   --color-accent-soft: var(--accent-soft);
   --color-contour: var(--contour);
 
+  --font-display: var(--font-rosarivo), "Rosarivo", "Source Serif 4", Georgia, serif;
   --font-serif: var(--font-source-serif), "Source Serif 4", Georgia, "Times New Roman", serif;
   --font-sans: var(--font-source-serif), "Source Serif 4", Georgia, "Times New Roman", serif;
   --font-mono: var(--font-plex-mono), "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo,
@@ -53,16 +55,20 @@
 :root,
 [data-theme="light"],
 [data-theme="dark"] {
-  --paper: #faf8f2;
-  --surface: #f0eee5;
-  --card: #fffdf8;
-  --rule: #d7dad1;
-  --rule-strong: #899e90;
-  --muted: #586158;
-  --ink: #171c19;
-  --forest: #174b38;
-  --forest-deep: #0f3b2e;
-  --forest-soft: #dde6dc;
+  --paper: #f4f1e7;
+  --surface: #eae8df;
+  --card: #fbfaf3;
+  --rule: #d3d8dc;
+  --rule-strong: #8c9cc0;
+  --muted: #565c6b;
+  --ink: #1f283c;
+  --cobalt: #36559e;
+  --cobalt-deep: #263f7d;
+  --cobalt-soft: #dce2ee;
+  /* Graph-paper lines and the hand-drawn marker. The marker is for one
+     emphasis per page; it never means "unverified" (that is amber). */
+  --grid: rgba(54, 85, 158, 0.075);
+  --marker: #e5bf45;
   /* Amber marks unverified numbers. The text tone is darkened to keep 4.5:1
      contrast on paper; the line tone is for borders and rules only. */
   --amber: #8a5226;
@@ -73,12 +79,12 @@
   --bg-section: var(--paper);
   --fg: var(--ink);
   --fg-muted: var(--muted);
-  --fg-subtle: #646d64;
+  --fg-subtle: #5f6675;
   --border: var(--rule);
   --border-strong: var(--rule-strong);
-  --accent: var(--forest);
-  --accent-soft: var(--forest-soft);
-  --contour: rgba(23, 28, 25, 0.08);
+  --accent: var(--cobalt);
+  --accent-soft: var(--cobalt-soft);
+  --contour: rgba(31, 40, 60, 0.08);
   color-scheme: light;
 }
 
@@ -93,7 +99,7 @@
   }
 
   ::selection {
-    background-color: var(--forest);
+    background-color: var(--cobalt);
     color: var(--card);
   }
 
@@ -102,10 +108,20 @@
     text-decoration: none;
   }
 
+  /* Rosarivo has a single weight: never let the browser fake a bold. */
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-synthesis-weight: none;
+  }
+  h1 {
+    color: var(--cobalt);
+  }
+
   :focus-visible {
-    outline: 2px solid var(--forest);
+    outline: 2px solid var(--cobalt);
     outline-offset: 3px;
-    border-radius: 2px;
   }
 }
 
@@ -145,21 +161,21 @@
     color: var(--muted);
   }
 
-  .link-forest {
-    color: var(--forest);
+  .link-cobalt {
+    color: var(--cobalt);
     text-decoration: underline;
     text-decoration-thickness: 1px;
     text-underline-offset: 4px;
   }
-  .link-forest:hover {
-    color: var(--forest-deep);
+  .link-cobalt:hover {
+    color: var(--cobalt-deep);
   }
 
   .link-quiet {
     transition: color 150ms ease;
   }
   .link-quiet:hover {
-    color: var(--forest);
+    color: var(--cobalt);
   }
 
   .btn-primary,
@@ -171,25 +187,25 @@
     gap: 0.5rem;
     height: 2.625rem;
     padding-inline: 1.25rem;
-    border-radius: 8px;
+    font-family: var(--font-display);
     font-size: 0.9375rem;
     line-height: 1.25rem;
     white-space: nowrap;
     transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
   }
   .btn-primary {
-    background: var(--forest);
+    background: var(--cobalt);
     color: var(--card);
   }
   .btn-primary:hover {
-    background: var(--forest-deep);
+    background: var(--cobalt-deep);
   }
   .btn-outline {
-    border: 1px solid var(--ink);
-    color: var(--ink);
+    border: 1px solid var(--cobalt);
+    color: var(--cobalt);
   }
   .btn-outline:hover {
-    background: var(--ink);
+    background: var(--cobalt);
     color: var(--card);
   }
   .btn-quiet {
@@ -199,7 +215,7 @@
     font-size: 0.8125rem;
   }
   .btn-quiet:hover {
-    border-color: var(--ink);
+    border-color: var(--cobalt);
   }
 
   .hairline {
@@ -210,16 +226,67 @@
   .print {
     position: relative;
     overflow: hidden;
-    border-radius: 12px;
-    background: var(--forest-deep);
+    border: 1px solid var(--rule-strong);
+    background: var(--paper);
+  }
+
+  /* Graph paper. Home page only: it stays off long reading text, where the
+     lines would run through the copy. */
+  .graph-paper {
+    background-image:
+      linear-gradient(to right, var(--grid) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+    background-size: 30px 30px;
+    background-position: center top;
+  }
+
+  /* The small tilted print set into the home headline. */
+  .hero-print {
+    position: relative;
+    display: inline-block;
+    width: 1.28em;
+    height: 0.88em;
+    margin-inline: 0.06em;
+    vertical-align: -0.1em;
+    rotate: -3deg;
+    border: 1px solid var(--cobalt);
+    outline: 0;
+    background: var(--card);
+    padding: 3px;
+  }
+  .hero-print img {
+    padding: 3px;
+  }
+
+  /* Hand-drawn marker circle around a short phrase. */
+  .circled {
+    position: relative;
+    display: inline-block;
+    margin-inline: 0.42em;
+    white-space: nowrap;
+  }
+  .circled svg {
+    position: absolute;
+    inset: -0.02em -0.55em -0.06em;
+    width: calc(100% + 1.1em);
+    height: calc(100% + 0.08em);
+    overflow: visible;
+    pointer-events: none;
+  }
+  .circled path {
+    fill: none;
+    stroke: var(--marker);
+    stroke-width: 2.25;
+    stroke-linecap: round;
+    vector-effect: non-scaling-stroke;
   }
 }
 
 /* Fluid type scale. Sizes are tuned so a 1280px laptop window reads like the
    1440 design, and phones get their own floor. */
 @utility t-display {
-    font-size: clamp(2.5rem, 1.34rem + 2.4vw, 3.5rem);
-    line-height: 1.08;
+    font-size: clamp(2.125rem, 1.2rem + 2.8vw, 3.875rem);
+    line-height: 1.12;
   }
 @utility t-h1 {
     font-size: clamp(2.125rem, 1rem + 2.2vw, 3rem);
@@ -242,8 +309,9 @@
     line-height: 1.3;
   }
 @utility t-lede {
+    font-family: var(--font-display);
     font-size: clamp(1.0625rem, 0.8rem + 0.4vw, 1.1875rem);
-    line-height: 1.55;
+    line-height: 1.6;
   }
 @utility t-body {
     font-size: clamp(1rem, 0.85rem + 0.25vw, 1.0625rem);

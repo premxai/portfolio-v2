@@ -45,8 +45,8 @@ export function CaseStudyHeader({
               { label: project?.title ?? "Case study" },
             ]}
           />
-          {area && <p className="eyebrow text-forest">Case study · {area}</p>}
-          <h1 className="t-h1 font-medium tracking-[-0.025em] text-ink text-balance">
+          {area && <p className="eyebrow text-cobalt">Case study · {area}</p>}
+          <h1 className="t-h1 font-normal tracking-[-0.03em] text-balance">
             {title}
           </h1>
           <p className="max-w-[640px] t-lede text-muted text-pretty">
@@ -76,12 +76,12 @@ export function CaseStudyHeader({
           value={
             <span className="flex flex-wrap gap-x-4 gap-y-1">
               {demo && (
-                <ExtLink href={demo} className="link-forest">
+                <ExtLink href={demo} className="link-cobalt">
                   Live ↗
                 </ExtLink>
               )}
               {repo && (
-                <ExtLink href={repo} className="link-forest">
+                <ExtLink href={repo} className="link-cobalt">
                   Source ↗
                 </ExtLink>
               )}
@@ -92,7 +92,7 @@ export function CaseStudyHeader({
       </dl>
 
       {project && (project.hero || project.heroVideo) && (
-        <div className="mx-auto mt-10 max-w-[1024px] [&>div]:rounded-xl [&>div]:border-rule">
+        <div className="mx-auto mt-10 max-w-[1024px] [&>div]:border-rule-strong">
           <ProjectThumb project={project} size="hero" />
         </div>
       )}

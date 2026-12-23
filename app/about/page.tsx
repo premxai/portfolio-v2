@@ -53,7 +53,7 @@ export default function AboutPage() {
         <div className="flex flex-col">
           <Breadcrumb items={[{ label: "About · Prem Babu Kanaparthi" }]} />
           <h1 className="mt-5 t-h1 font-normal tracking-[-0.025em] text-balance">
-            I build the worlds models learn in, and the <em className="text-forest">tests that keep them honest.</em>
+            I build the worlds models learn in, and the <em>tests that keep them honest.</em>
           </h1>
           <p className="mt-5 t-lede text-muted text-pretty">
             AI/ML engineer working on RL environments, post-training and verifiable evaluation. Before that:
@@ -92,15 +92,15 @@ export default function AboutPage() {
       </section>
 
       <section className="grid gap-10 py-14 md:grid-cols-[1fr_1.3fr] lg:gap-16">
-        <div className="rounded-xl bg-forest-deep p-7 text-card">
-          <div className="flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.06em] text-forest-soft">
-            <h2>Now</h2>
+        <div className="bg-cobalt p-7 text-card">
+          <div className="flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.06em] text-cobalt-soft">
+            <h2 className="font-mono">Now</h2>
             <span>Updated Dec 2026</span>
           </div>
           <ol className="mt-5 flex flex-col gap-4">
             {now.map((n, i) => (
               <li key={n} className="flex gap-4">
-                <span className="font-mono text-[12px] leading-6 text-forest-soft">0{i + 1}</span>
+                <span className="font-mono text-[12px] leading-6 text-cobalt-soft">0{i + 1}</span>
                 <span className="text-[17px] leading-[25px] font-medium">{n}</span>
               </li>
             ))}
@@ -126,7 +126,7 @@ export default function AboutPage() {
             <div key={a.title}>
               <h3 className="t-h4 font-medium">{a.title}</h3>
               <p className="mt-2 text-[16px] leading-[25px] text-muted">{a.body}</p>
-              <Link href={a.href} className="mt-3 inline-block text-[14px] link-forest">
+              <Link href={a.href} className="mt-3 inline-block text-[14px] link-cobalt">
                 {a.count} →
               </Link>
             </div>
